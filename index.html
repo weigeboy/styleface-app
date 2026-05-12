@@ -551,7 +551,7 @@ async function runAnalysis(){
   ['front','left','right','top','hairline'].forEach(function(s){if(PB[s])content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:PB[s]}});});
   content.push({type:"text",text:prompt});
 
-  var res=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:4000,messages:[{role:"user",content:content}]})});
+  var res=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:4000,messages:[{role:"user",content:content}]})});
   var data=await res.json();
   if(data.error)throw new Error(data.error.message);
   var raw=data.content.map(function(i){return i.text||'';}).join('');
@@ -620,7 +620,7 @@ async function loadImgs(gid,query,btn){
   box.classList.add('op');
   try{
     var sp='Find 3 real hairstyle reference photo URLs for: '+decodeURIComponent(query)+'. Return ONLY JSON array:\n["https://...","https://...","https://..."]';
-    var r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:300,tools:[{type:"web_search_20250305",name:"web_search"}],messages:[{role:"user",content:sp}]})});
+    var r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-5",max_tokens:300,tools:[{type:"web_search_20250305",name:"web_search"}],messages:[{role:"user",content:sp}]})});
     var d=await r.json();
     var txt=d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
     var urls=[];
