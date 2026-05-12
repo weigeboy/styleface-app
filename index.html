@@ -5,880 +5,431 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StyleFace</title>
 <style>
-:root{--cr:#F7F3EE;--dk:#1C1612;--ac:#C4956A;--al:#EDD9C3;--mu:#7A6E65;--sf:#FFF;--bd:#E5DDD5;--gb:#EAF5EC;--gt:#2A6B38;--yb:#FFF8E6;--yt:#7A5A00;--rb:#FFF0F0;--rt:#8B2020}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--cr);color:var(--dk);min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F7F3EE;color:#1C1612;min-height:100vh}
 
-/* KEY SCREEN */
-#ks{position:fixed;inset:0;background:var(--dk);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1.5rem}
-.kb{background:#2A2118;border:1px solid #3D3025;border-radius:20px;padding:2rem 1.75rem;max-width:420px;width:100%;text-align:center}
-.kb h2{font-size:2rem;color:var(--cr);margin-bottom:.3rem;font-style:italic}
-.kb p{font-size:.88rem;color:#BFB5AB;margin-bottom:1.25rem;line-height:1.6}
-.ki{width:100%;padding:.75rem .9rem;background:#1C1612;border:1.5px solid #3D3025;border-radius:10px;color:var(--cr);font-size:.9rem;outline:none;margin-bottom:.75rem;font-family:inherit}
-.ki:focus{border-color:var(--ac)}
-.ki::placeholder{color:#5A5048}
-.kb button{width:100%;padding:.85rem;background:var(--ac);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:500;cursor:pointer;margin-bottom:.85rem;font-family:inherit}
-.kb button:hover{background:#B5865B}
-.kb small{font-size:.78rem;color:#7A6E65;line-height:1.6}
-.kb small a{color:var(--ac);text-decoration:none}
-#ke{color:#E07070;font-size:.82rem;margin-bottom:.5rem;display:none}
+/* ONBOARDING */
+#ob{position:fixed;top:0;left:0;right:0;bottom:0;background:#1C1612;z-index:9999;overflow:hidden}
+#ob-inner{display:flex;height:100%;transition:transform .35s ease}
+.obs{min-width:100%;padding:2.5rem 1.5rem;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.obs-icon{font-size:2.5rem;text-align:center;margin-bottom:1.25rem}
+.obs-chip{display:inline-block;background:rgba(196,149,106,.2);border:1px solid rgba(196,149,106,.35);border-radius:20px;padding:.25rem .8rem;font-size:.75rem;color:#D4B08A;margin-bottom:1rem}
+.obs h2{font-size:1.6rem;color:#F7F3EE;line-height:1.3;margin-bottom:.85rem}
+.obs h2 span{color:#C4956A}
+.obs p{font-size:.9rem;color:#BFB5AB;line-height:1.7;margin-bottom:1rem}
+.obs-box{background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.25);border-radius:12px;padding:.9rem 1rem;margin-bottom:1rem}
+.obs-box p{color:#EDD9C3;margin:0;font-size:.88rem}
+.obs-feat{display:flex;gap:.75rem;background:rgba(255,255,255,.05);border-radius:10px;padding:.65rem .85rem;margin-bottom:.5rem;align-items:flex-start}
+.obs-feat-ico{font-size:1.2rem;flex-shrink:0}
+.obs-feat-txt{font-size:.85rem;color:#D4C8BC;line-height:1.45}
+.obs-feat-txt b{color:#F7F3EE;display:block}
+.obs-dots{display:flex;justify-content:center;gap:5px;margin:.85rem 0}
+.obs-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2)}
+.obs-dot.on{background:#C4956A;width:16px;border-radius:3px}
+.obs-nav{display:flex;gap:.5rem;align-items:center}
+.obs-skip{background:none;border:none;color:rgba(255,255,255,.35);font-size:.82rem;cursor:pointer;padding:.5rem;font-family:inherit}
+.obs-btn{flex:1;padding:.85rem;background:#C4956A;color:#fff;border:none;border-radius:11px;font-size:.95rem;font-weight:500;cursor:pointer;font-family:inherit}
 
 /* HEADER */
-header{text-align:center;padding:2rem 1.5rem 1.5rem;background:var(--dk);color:var(--cr)}
-header h1{font-size:2.2rem;font-style:italic;margin-bottom:.25rem}
-header p{font-size:.88rem;color:#BFB5AB}
-.hs{display:inline-block;margin-top:.75rem;background:rgba(196,149,106,.2);border:1px solid rgba(196,149,106,.4);border-radius:20px;padding:.3rem .9rem;font-size:.78rem;color:#D4B08A}
+header{background:#1C1612;color:#F7F3EE;text-align:center;padding:2rem 1.25rem 1.5rem}
+header h1{font-size:2rem;font-style:italic;margin-bottom:.25rem}
+header p{font-size:.85rem;color:#BFB5AB}
+.h-strip{margin-top:.75rem;font-size:.75rem;color:#D4B08A;background:rgba(196,149,106,.15);border:1px solid rgba(196,149,106,.3);border-radius:20px;display:inline-block;padding:.25rem .85rem}
 
-main{max-width:640px;margin:0 auto;padding:1.75rem 1.25rem 5rem}
+main{max-width:620px;margin:0 auto;padding:1.5rem 1.1rem 4rem}
 
 /* ACCURACY */
-.aw{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:.9rem 1.2rem;margin-bottom:1.5rem;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.ar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
-.al2{font-size:.8rem;font-weight:500;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
-.at{height:7px;background:var(--bd);border-radius:99px;overflow:hidden}
-.af{height:100%;border-radius:99px;background:var(--ac);transition:width .35s}
-.ah{font-size:.78rem;color:var(--mu);margin-top:.35rem}
+.acc{background:#fff;border:1px solid #E5DDD5;border-radius:13px;padding:.85rem 1.1rem;margin-bottom:1.25rem;position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.acc-row{display:flex;justify-content:space-between;font-size:.8rem;color:#7A6E65;margin-bottom:.4rem}
+.acc-bar{height:5px;background:#E5DDD5;border-radius:99px;overflow:hidden}
+.acc-fill{height:100%;background:#C4956A;border-radius:99px;transition:width .3s;width:0}
+.acc-hint{font-size:.75rem;color:#7A6E65;margin-top:.3rem}
 
 /* SECTIONS */
-.sec{background:var(--sf);border:1px solid var(--bd);border-radius:16px;margin-bottom:1rem;overflow:hidden}
-.sh{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.15rem;cursor:pointer;user-select:none}
-.sl{display:flex;align-items:center;gap:.65rem}
-.si{width:33px;height:33px;border-radius:50%;background:var(--al);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
-.st{font-weight:500;font-size:.95rem}
-.ss{font-size:.78rem;color:var(--mu)}
-.badge{font-size:.72rem;padding:.18rem .5rem;border-radius:20px;font-weight:500;white-space:nowrap}
-.br{background:var(--al);color:#6B4A2A}.bo{background:var(--cr);color:var(--mu);border:1px solid var(--bd)}.bd2{background:var(--gb);color:var(--gt)}
-.cv{font-size:.72rem;color:var(--mu);transition:transform .2s;margin-left:4px}.cv.op{transform:rotate(180deg)}
-.sb{padding:0 1.15rem 1.15rem;display:none}.sb.op{display:block}
+.card{background:#fff;border:1px solid #E5DDD5;border-radius:14px;margin-bottom:.85rem;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;user-select:none}
+.card-left{display:flex;align-items:center;gap:.6rem}
+.card-ico{width:32px;height:32px;border-radius:50%;background:#EDD9C3;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.card-title{font-size:.95rem;font-weight:500}
+.card-sub{font-size:.78rem;color:#7A6E65}
+.bdg{font-size:.7rem;padding:.18rem .55rem;border-radius:20px;font-weight:500}
+.bdg-r{background:#EDD9C3;color:#6B4A2A}
+.bdg-o{background:#F7F3EE;color:#7A6E65;border:1px solid #E5DDD5}
+.bdg-g{background:#EAF5EC;color:#2A6B38}
+.chev{font-size:.7rem;color:#7A6E65;transition:transform .2s;margin-left:3px}
+.chev.op{transform:rotate(180deg)}
+.card-body{padding:0 1.1rem 1.1rem;display:none}
+.card-body.op{display:block}
 
 /* PHOTOS */
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:.65rem}
-.ps{position:relative;border:2px dashed var(--bd);border-radius:12px;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:var(--cr);transition:border-color .2s}
-.ps:hover{border-color:var(--ac)}
-.ps input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.pi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;pointer-events:none}
-.pi span{font-size:1.3rem}.pi b{font-size:.77rem;color:var(--mu);font-weight:500}.pi small{font-size:.68rem;color:var(--mu)}
-.ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-.ps.ok{border-style:solid;border-color:var(--ac)}.ps.ok img{display:block}.ps.ok .pi{display:none}
-.ps .rm{position:absolute;top:5px;right:5px;width:20px;height:20px;background:rgba(28,22,18,.75);color:#fff;border:none;border-radius:50%;font-size:.62rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
-.ps.ok .rm{display:flex}
-.pt{font-size:.78rem;color:var(--mu);background:var(--cr);border-radius:8px;padding:.5rem .75rem;line-height:1.5}
-.pw{aspect-ratio:3/1;margin-bottom:.65rem}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.6rem}
+.pslot{position:relative;border:1.5px dashed #E5DDD5;border-radius:11px;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:#F7F3EE;transition:border-color .15s}
+.pslot:hover{border-color:#C4956A}
+.pslot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.pslot-lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.pslot-lbl span{font-size:1.3rem}
+.pslot-lbl b{font-size:.75rem;color:#7A6E65;font-weight:500}
+.pslot-lbl small{font-size:.68rem;color:#7A6E65;text-align:center;padding:0 4px}
+.pslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.pslot.ok{border-style:solid;border-color:#C4956A}
+.pslot.ok img{display:block}
+.pslot.ok .pslot-lbl{display:none}
+.pslot .rm{position:absolute;top:4px;right:4px;width:18px;height:18px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;font-size:.6rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2}
+.pslot.ok .rm{display:flex}
+.pslot-wide{aspect-ratio:3/1;margin-bottom:.6rem}
+.ptip{font-size:.75rem;color:#7A6E65;background:#F7F3EE;border-radius:8px;padding:.45rem .65rem;line-height:1.5}
 
-/* FIELDS */
-.fg{margin-bottom:.9rem}.fg:last-child{margin-bottom:0}
-.fl{font-size:.85rem;font-weight:500;margin-bottom:.4rem;display:block}
-.fs2{font-size:.77rem;color:var(--mu);margin-bottom:.45rem;display:block}
-.og{display:grid;grid-template-columns:1fr 1fr;gap:6px}.c3{grid-template-columns:1fr 1fr 1fr}
-.ob{padding:.55rem .65rem;border:1.5px solid var(--bd);border-radius:9px;background:transparent;cursor:pointer;font-family:inherit;font-size:.84rem;text-align:left;color:var(--dk);transition:all .12s;line-height:1.35}
-.ob:hover{border-color:var(--ac);background:#FDF9F5}.ob.sel{border-color:var(--ac);background:var(--al);font-weight:500;color:#5A3518}
-.ob em{display:block;font-size:.92rem;margin-bottom:1px;font-style:normal}
-textarea{width:100%;font-family:inherit;font-size:.88rem;padding:.6rem .8rem;border:1.5px solid var(--bd);border-radius:9px;background:var(--sf);color:var(--dk);outline:none;resize:vertical;min-height:66px;line-height:1.5;transition:border-color .15s}
-textarea:focus{border-color:var(--ac)}
+/* OPTIONS */
+.fg{margin-bottom:.85rem}
+.fg:last-child{margin-bottom:0}
+.flabel{font-size:.78rem;font-weight:500;color:#7A6E65;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.35rem;display:block}
+.fsub{font-size:.75rem;color:#7A6E65;margin-bottom:.4rem;display:block}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.og.c3{grid-template-columns:1fr 1fr 1fr}
+.ob2{padding:.5rem .6rem;border:1px solid #E5DDD5;border-radius:9px;background:transparent;cursor:pointer;font-family:inherit;font-size:.83rem;text-align:left;color:#1C1612;transition:all .12s;line-height:1.3}
+.ob2:hover{border-color:#C4956A;background:#FDF9F5}
+.ob2.sel{border-color:#C4956A;background:#EDD9C3;font-weight:500}
+textarea{width:100%;font-family:inherit;font-size:.88rem;padding:.55rem .75rem;border:1px solid #E5DDD5;border-radius:9px;background:#fff;color:#1C1612;outline:none;resize:vertical;min-height:64px;line-height:1.5}
+textarea:focus{border-color:#C4956A}
 
 /* CTA */
-.cta{margin-top:1.5rem}
-.go{width:100%;padding:1rem;background:var(--ac);color:#fff;border:none;border-radius:13px;font-family:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:background .2s}
-.go:hover{background:#B5865B}
-.gh{font-size:.78rem;color:var(--mu);text-align:center;margin-top:.55rem}
+.go-btn{width:100%;padding:.95rem;background:#C4956A;color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;margin-top:1.1rem}
+.go-btn:hover{background:#B5865B}
+.go-hint{font-size:.78rem;color:#7A6E65;text-align:center;margin-top:.45rem}
 
 /* LOADING */
-#loading{display:none;text-align:center;padding:4rem 1rem}
-.spin{width:42px;height:42px;border:3px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 1.1rem}
+#loading{display:none;text-align:center;padding:3.5rem 1rem}
+.spin{width:38px;height:38px;border:2.5px solid #E5DDD5;border-top-color:#C4956A;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto .9rem}
 @keyframes sp{to{transform:rotate(360deg)}}
-#lt{color:var(--mu);font-size:.92rem}
+#lt{font-size:.9rem;color:#7A6E65}
 
 /* RESULTS */
 #results{display:none}
-.rh{background:var(--dk);border-radius:16px;padding:1.5rem;color:var(--cr);margin-bottom:1.5rem;text-align:center}
-.rh h2{font-size:1.7rem;font-style:italic;margin-bottom:.4rem}
-.fp{display:inline-block;background:var(--ac);color:#fff;padding:.28rem .9rem;border-radius:20px;font-size:.84rem;font-weight:500;margin-bottom:.65rem}
-.rh p{font-size:.88rem;color:#BFB5AB;line-height:1.6;max-width:420px;margin:0 auto}
-.ab{display:inline-flex;align-items:center;gap:5px;margin-top:.75rem;background:rgba(196,149,106,.2);border:1px solid rgba(196,149,106,.35);border-radius:20px;padding:.25rem .75rem;font-size:.77rem;color:#D4B08A}
+.res-top{background:#1C1612;border-radius:14px;padding:1.4rem 1.25rem;text-align:center;margin-bottom:1.1rem;color:#F7F3EE}
+.res-top h2{font-size:1.6rem;font-style:italic;margin-bottom:.4rem}
+.face-pill{display:inline-block;background:#C4956A;color:#fff;padding:.22rem .85rem;border-radius:20px;font-size:.82rem;font-weight:500;margin-bottom:.5rem}
+.res-top p{font-size:.85rem;color:#BFB5AB;line-height:1.6}
+.conf-card{background:#fff;border:1px solid #E5DDD5;border-radius:11px;margin-bottom:1.1rem;overflow:hidden}
+.conf-row{display:flex;align-items:center;gap:5px;padding:.45rem .9rem;font-size:.8rem;font-weight:500}
+.cdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.fy{background:#EAF5EC;color:#2A6B38}.fy .cdot{background:#3A9B50}
+.fp{background:#FFF8E6;color:#7A5A00}.fp .cdot{background:#C49000}
+.fn{background:#FFF0F0;color:#8B2020}.fn .cdot{background:#C44040}
+.comp-row{padding:.5rem .9rem;font-size:.8rem;color:#7A6E65;line-height:1.5;border-top:1px solid #E5DDD5}
 
-.hn{border:1px solid var(--bd);border-radius:12px;padding:.85rem 1.1rem;margin-bottom:1.25rem;background:var(--sf);font-size:.83rem;color:var(--mu);line-height:1.6}
-.hn strong{color:var(--dk)}
+.res-actions{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.act-btn{flex:1;padding:.6rem .5rem;border:1px solid #E5DDD5;border-radius:9px;background:#fff;font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;color:#1C1612;text-align:center}
+.act-btn:hover{border-color:#C4956A}
 
-.rt{font-size:1.1rem;font-style:italic;margin:1.75rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:.4rem}
+.rtitle{font-size:1rem;font-weight:600;margin:1.4rem 0 .65rem;padding-bottom:.35rem;border-bottom:1px solid #E5DDD5;display:flex;align-items:center;gap:.4rem}
 
 /* STYLE CARD */
-.sc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;margin-bottom:.85rem;overflow:hidden}
-.sch{padding:1rem 1.1rem 0;display:flex;justify-content:space-between;align-items:flex-start}
-.sn{font-size:1rem;font-weight:600}
-.tag{font-size:.72rem;padding:.18rem .5rem;border-radius:20px;font-weight:500;white-space:nowrap}
-.tb{background:#D4EDDA;color:#1A5E2F}.tg{background:var(--al);color:#6B4A2A}.ta{background:var(--cr);color:var(--mu);border:1px solid var(--bd)}
-.feas{display:flex;align-items:center;gap:6px;padding:.45rem 1.1rem;font-size:.8rem;font-weight:500;border-top:1px solid var(--bd);margin-top:.65rem}
-.fd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.fy{color:var(--gt);background:var(--gb)}.fy .fd{background:#3A9B50}
-.fp2{color:var(--yt);background:var(--yb)}.fp2 .fd{background:#C49000}
-.fn{color:var(--rt);background:var(--rb)}.fn .fd{background:#C44040}
-.scb{padding:.7rem 1.1rem}
-.sd{font-size:.88rem;color:var(--mu);line-height:1.6;margin-bottom:.7rem}
-.ir{display:flex;gap:7px;margin-bottom:5px;font-size:.82rem;line-height:1.5}
-.irl{font-weight:500;min-width:108px;flex-shrink:0}.irv{color:var(--mu)}
+.sc{background:#fff;border:1px solid #E5DDD5;border-radius:13px;margin-bottom:.75rem;overflow:hidden}
+.sc-top{padding:.85rem 1rem 0;display:flex;justify-content:space-between;align-items:flex-start}
+.sc-name{font-size:.95rem;font-weight:600}
+.stag{font-size:.7rem;padding:.18rem .55rem;border-radius:20px;font-weight:500}
+.st-b{background:#D4EDDA;color:#1A5E2F}
+.st-g{background:#EDD9C3;color:#6B4A2A}
+.st-a{background:#F7F3EE;color:#7A6E65;border:1px solid #E5DDD5}
+.feas{display:flex;align-items:center;gap:5px;padding:.4rem .9rem;font-size:.78rem;font-weight:500;border-top:1px solid #E5DDD5;margin-top:.6rem}
+.sc-body{padding:.65rem 1rem}
+.sc-desc{font-size:.86rem;color:#7A6E65;line-height:1.6;margin-bottom:.65rem}
+.ir{display:flex;gap:6px;margin-bottom:4px;font-size:.8rem;line-height:1.5}
+.irl{font-weight:500;min-width:90px;flex-shrink:0}
+.irv{color:#7A6E65}
 
-/* FRISEUR BRIEF */
-.bw{margin-top:.75rem}
-.bt{width:100%;padding:.55rem .8rem;background:var(--cr);border:1px solid var(--bd);border-radius:9px;font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer;text-align:left;color:var(--dk);transition:background .15s;display:flex;align-items:center;justify-content:space-between}
-.bt:hover{background:var(--al);border-color:var(--ac)}
-.bb{display:none;margin-top:7px;background:#F9F6F2;border:1px solid var(--bd);border-radius:9px;padding:.8rem .95rem;font-size:.82rem;line-height:1.65;color:var(--dk);position:relative}
-.bb.op{display:block}
-.bc{position:absolute;top:7px;right:7px;background:var(--ac);color:#fff;border:none;border-radius:7px;padding:.25rem .6rem;font-size:.72rem;cursor:pointer;font-family:inherit}
+/* TOGGLE BOXES */
+.togbtn{width:100%;padding:.5rem .75rem;background:#F7F3EE;border:1px solid #E5DDD5;border-radius:9px;font-family:inherit;font-size:.8rem;font-weight:500;cursor:pointer;text-align:left;color:#1C1612;display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+.togbtn:hover{background:#EDD9C3;border-color:#C4956A}
+.togbox{display:none;margin-top:6px;background:#F7F3EE;border:1px solid #E5DDD5;border-radius:9px;padding:.7rem .85rem;font-size:.8rem;line-height:1.65;color:#1C1612;position:relative}
+.togbox.op{display:block}
+.cpbtn{position:absolute;top:6px;right:6px;background:#C4956A;color:#fff;border:none;border-radius:6px;padding:2px 7px;font-size:.7rem;cursor:pointer;font-family:inherit}
+
+/* BARBER VIEW */
+.bv-terms{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:.5rem}
+.bv-term{background:#1C1612;color:#F7F3EE;padding:.18rem .6rem;border-radius:20px;font-size:.75rem;font-weight:500}
+.bv-angle{display:flex;gap:7px;font-size:.79rem;line-height:1.5;margin-bottom:.25rem}
+.bv-lbl{font-weight:500;min-width:65px;flex-shrink:0}
 
 /* REF IMAGES */
-.rw{margin-top:.75rem}
-.rit{width:100%;padding:.55rem .8rem;background:#EEF6FF;border:1px solid #C5DDF5;border-radius:9px;font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer;text-align:left;color:#1A4A7A;display:flex;align-items:center;justify-content:space-between}
-.rit:hover{background:#DCEEFb}.rit:disabled{opacity:.6;cursor:wait}
-.rib{display:none;margin-top:7px}
-.rib.op{display:block}
-.rg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:5px}
-.rs{border-radius:8px;overflow:hidden;aspect-ratio:2/3;background:var(--bd)}
-.rs img{width:100%;height:100%;object-fit:cover;display:block}
-.rd{font-size:.71rem;color:var(--mu);text-align:center}
-.rf{background:var(--cr);border-radius:8px;padding:.65rem .9rem;font-size:.82rem;color:var(--mu)}
-.rf a{color:var(--ac);text-decoration:none;font-weight:500}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:4px}
+.ref-slot{border-radius:8px;overflow:hidden;aspect-ratio:2/3;background:#E5DDD5}
+.ref-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.ref-note{font-size:.7rem;color:#7A6E65;text-align:center}
+.ref-fb{font-size:.8rem;color:#7A6E65}
+.ref-fb a{color:#C4956A;text-decoration:none}
 
-.avb{background:var(--sf);border:1px solid #F0D5C0;border-radius:12px;padding:.9rem 1.1rem;margin-top:.5rem}
-.avb h4{font-size:.78rem;font-weight:500;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
-.avb p{font-size:.88rem;line-height:1.6}
+/* AVOID */
+.avoid-box{background:#fff;border:1px solid #F0D5C0;border-radius:11px;padding:.85rem 1rem;margin-top:.5rem}
+.avoid-box h4{font-size:.75rem;font-weight:500;color:#7A6E65;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem}
+.avoid-box p{font-size:.86rem;line-height:1.6}
 
-.rb{width:100%;padding:.8rem;background:transparent;color:var(--mu);border:1.5px solid var(--bd);border-radius:12px;font-family:inherit;font-size:.88rem;cursor:pointer;margin-top:1.5rem;transition:all .2s}
-.rb:hover{color:var(--dk);border-color:var(--mu)}
-
-.err{background:var(--rb);border:1px solid #F5C0C0;border-radius:10px;padding:.8rem 1rem;color:var(--rt);font-size:.86rem;margin-top:.85rem;display:none;line-height:1.5}
-
-/* ONBOARDING */
-#ob{position:fixed;inset:0;background:#1C1612;z-index:9998;display:flex;flex-direction:column;overflow:hidden}
-.ob-slides{display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1);height:100%;width:100%}
-.ob-slide{min-width:100%;padding:3rem 2rem 2rem;display:flex;flex-direction:column;justify-content:center;color:#F7F3EE}
-.ob-icon{font-size:3rem;margin-bottom:1.5rem;text-align:center}
-.ob-tag{display:inline-block;background:rgba(196,149,106,.25);border:1px solid rgba(196,149,106,.4);border-radius:20px;padding:.3rem .9rem;font-size:.78rem;color:#D4B08A;margin-bottom:1.25rem}
-.ob-slide h2{font-size:1.75rem;font-style:italic;line-height:1.25;margin-bottom:1rem;color:#F7F3EE}
-.ob-slide h2 em{color:#C4956A;font-style:normal}
-.ob-slide p{font-size:.92rem;color:#BFB5AB;line-height:1.7;margin-bottom:1rem}
-.ob-features{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.25rem}
-.ob-feat{display:flex;align-items:flex-start;gap:.85rem;background:rgba(255,255,255,.05);border-radius:12px;padding:.7rem .9rem}
-.ob-feat-icon{font-size:1.25rem;flex-shrink:0}
-.ob-feat-text{font-size:.86rem;color:#D4C8BC;line-height:1.5}
-.ob-feat-text strong{color:#F7F3EE;display:block;margin-bottom:1px}
-.ob-promise{background:rgba(196,149,106,.12);border:1px solid rgba(196,149,106,.3);border-radius:14px;padding:1rem 1.15rem;margin-bottom:1.25rem}
-.ob-promise p{font-size:.9rem;color:#EDD9C3;line-height:1.65;margin:0}
-.ob-promise p+p{margin-top:.5rem}
-.ob-dots{display:flex;justify-content:center;gap:6px;margin-bottom:1.25rem}
-.ob-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .25s}
-.ob-dot.active{background:#C4956A;width:18px;border-radius:3px}
-.ob-nav{display:flex;gap:.65rem;align-items:center}
-.ob-skip{background:none;border:none;color:rgba(255,255,255,.4);font-family:inherit;font-size:.82rem;cursor:pointer;padding:.5rem}
-.ob-next{flex:1;padding:.85rem;background:#C4956A;color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:1rem;font-weight:500;cursor:pointer}
-.ob-next.final{background:#C4956A}
-
-/* History */
-.hist-sec{background:var(--sf);border:1px solid var(--bd);border-radius:16px;margin-bottom:1.1rem;overflow:hidden}
-.hist-item{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .12s}
-.hist-item:last-of-type{border-bottom:none}
-.hist-item:hover{background:var(--cr)}
-.hist-name{font-size:.9rem;font-weight:500}
-.hist-date{font-size:.75rem;color:var(--mu)}
-.hist-del{background:none;border:1px solid var(--bd);border-radius:7px;padding:.25rem .55rem;font-size:.72rem;color:var(--mu);cursor:pointer}
+/* HISTORY */
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid #E5DDD5;cursor:pointer}
+.hist-item:last-child{border-bottom:none}
+.hist-item:hover{background:#F7F3EE}
+.hist-name{font-size:.88rem;font-weight:500}
+.hist-date{font-size:.72rem;color:#7A6E65}
+.hist-del{background:none;border:1px solid #E5DDD5;border-radius:7px;padding:.2rem .5rem;font-size:.7rem;color:#7A6E65;cursor:pointer}
 .hist-del:hover{border-color:#E07070;color:#E07070}
-.hist-clear{width:100%;padding:.6rem;background:transparent;border:none;border-top:1px solid var(--bd);font-family:inherit;font-size:.8rem;color:var(--mu);cursor:pointer}
+.hist-clear{width:100%;padding:.55rem;background:transparent;border:none;border-top:1px solid #E5DDD5;font-family:inherit;font-size:.78rem;color:#7A6E65;cursor:pointer}
 .hist-clear:hover{color:#E07070}
-.hist-empty{font-size:.83rem;color:var(--mu);text-align:center;padding:1.25rem}
 
-/* Result action buttons */
-.result-actions{display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap}
-.act-btn{flex:1;min-width:100px;padding:.65rem .5rem;border:1.5px solid var(--bd);border-radius:10px;background:var(--sf);font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer;color:var(--dk);transition:all .15s;text-align:center}
-.act-btn:hover{border-color:var(--ac);background:#FDF9F5}
+.rst-btn{width:100%;padding:.75rem;background:transparent;color:#7A6E65;border:1px solid #E5DDD5;border-radius:11px;font-family:inherit;font-size:.88rem;cursor:pointer;margin-top:1.4rem}
+.err-msg{background:#FFF0F0;border:1px solid #F5C0C0;border-radius:9px;padding:.75rem .9rem;color:#8B2020;font-size:.84rem;margin-top:.75rem;display:none;line-height:1.5}
 
-/* Toast */
-.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--dk);color:var(--cr);padding:.55rem 1.25rem;border-radius:20px;font-size:.83rem;font-weight:500;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:#1C1612;color:#F7F3EE;padding:.5rem 1.1rem;border-radius:20px;font-size:.8rem;font-weight:500;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
 
-.feas-detail-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;margin:-.25rem 0 1rem;overflow:hidden}
-
-/* Barber-View */
-.bv-toggle{width:100%;padding:.55rem .8rem;background:linear-gradient(135deg,#1C1612,#2E2218);border:1px solid #3D3025;border-radius:9px;font-family:inherit;font-size:.82rem;font-weight:500;cursor:pointer;text-align:left;color:#EDD9C3;display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
-.bv-toggle:hover{background:linear-gradient(135deg,#2E2218,#3D3025)}
-.bv-section{padding:.65rem .85rem;border-bottom:1px solid var(--bd)}
-.bv-section:last-child{border-bottom:none}
-.bv-label{font-size:.75rem;font-weight:500;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.45rem;display:flex;align-items:center;justify-content:space-between}
-.bv-terms{display:flex;flex-wrap:wrap;gap:5px}
-.bv-term{background:var(--dk);color:var(--cr);padding:.22rem .65rem;border-radius:20px;font-size:.78rem;font-weight:500}
-.bv-angle{display:flex;gap:8px;font-size:.82rem;line-height:1.5;margin-bottom:.3rem}
-.bv-angle-lbl{font-weight:500;color:var(--dk);min-width:70px;flex-shrink:0}
-.bv-brief{font-size:.82rem;line-height:1.65;color:var(--dk);margin-top:.35rem;padding-right:2rem}
-
 @media print{.no-print{display:none!important}body{background:white}}
+</style>
 </head>
 <body>
 
-<!-- API KEY NOT NEEDED – server handles authentication -->
-
-<!-- Hide onboarding immediately if already seen -->
-<script>
-try{if(localStorage.getItem('sf_ob_done')){document.getElementById('ob').style.display='none';}}catch(e){}
-</script>
+<div class="toast" id="toast"></div>
 
 <!-- ONBOARDING -->
-<div id="ob" style="display:flex">
-  <div class="ob-slides" id="ob-slides">
+<div id="ob">
+<div id="ob-inner">
 
-    <!-- Slide 1: Der Unterschied -->
-    <div class="ob-slide">
-      <div class="ob-icon">✂️</div>
-      <div class="ob-tag">Warum StyleFace anders ist</div>
-      <h2>Keine Perücken.<br>Keine Montagen.<br><em>Echte Analyse.</em></h2>
-      <p>Andere Apps kleben dir Haare aufs Foto – das sieht billig aus und dein Friseur kann damit nichts anfangen.</p>
-      <div class="ob-promise">
-        <p><strong style="color:var(--cr)">StyleFace analysiert. Nicht simuliert.</strong></p>
-        <p>Wir vermessen deine Gesichtsform, verstehen deinen Haartyp – und geben dir Empfehlungen die wirklich zu dir passen.</p>
-      </div>
-      <div class="ob-dots">
-        <div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div>
-      </div>
-      <div class="ob-nav">
-        <button class="ob-skip" onclick="finishOnboarding()">Überspringen</button>
-        <button class="ob-next" onclick="obNext()">Weiter →</button>
-      </div>
-    </div>
-
-    <!-- Slide 2: Wie es funktioniert -->
-    <div class="ob-slide">
-      <div class="ob-icon">⚡</div>
-      <div class="ob-tag">So funktioniert es</div>
-      <h2><em>60 Sekunden.</em><br>Echte Expertise.</h2>
-      <div class="ob-features">
-        <div class="ob-feat">
-          <span class="ob-feat-icon">📸</span>
-          <div class="ob-feat-text"><strong>Bis zu 5 Fotos</strong>KI analysiert Gesichtsform, Proportionen und Haaransatz aus verschiedenen Winkeln.</div>
-        </div>
-        <div class="ob-feat">
-          <span class="ob-feat-icon">💇</span>
-          <div class="ob-feat-text"><strong>Haar-Fragebogen</strong>Wir verstehen deinen Haartyp, deine Dichte und wie viel Zeit du morgens hast.</div>
-        </div>
-        <div class="ob-feat">
-          <span class="ob-feat-icon">💈</span>
-          <div class="ob-feat-text"><strong>Friseur-Brief</strong>Fachbegriffe und genaue Anweisungen – damit dein Friseur genau weiß was du willst.</div>
-        </div>
-      </div>
-      <div class="ob-dots">
-        <div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div>
-      </div>
-      <div class="ob-nav">
-        <button class="ob-skip" onclick="finishOnboarding()">Überspringen</button>
-        <button class="ob-next" onclick="obNext()">Weiter →</button>
-      </div>
-    </div>
-
-    <!-- Slide 3: Das Versprechen -->
-    <div class="ob-slide">
-      <div class="ob-icon">🎯</div>
-      <div class="ob-tag">Unser Versprechen</div>
-      <h2>Dein Friseur<br>wird es <em>verstehen.</em></h2>
-      <div class="ob-features">
-        <div class="ob-feat">
-          <span class="ob-feat-icon">✓</span>
-          <div class="ob-feat-text"><strong>Machbarkeits-Check</strong>Kein Style der mit deinem Haar physikalisch nicht haltbar ist.</div>
-        </div>
-        <div class="ob-feat">
-          <span class="ob-feat-icon">✓</span>
-          <div class="ob-feat-text"><strong>Ehrliche Analyse</strong>Wenn ein Foto zu dunkel ist, sagen wir es. Kein falsches Vertrauen.</div>
-        </div>
-        <div class="ob-feat">
-          <span class="ob-feat-icon">✓</span>
-          <div class="ob-feat-text"><strong>Friseur-tauglich</strong>Echte Fachbegriffe – kein Style den kein Friseur der Welt schneiden kann.</div>
-        </div>
-      </div>
-      <div class="ob-dots">
-        <div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div>
-      </div>
-      <div class="ob-nav">
-        <button class="ob-next final" onclick="finishOnboarding()">Los geht's →</button>
-      </div>
-    </div>
-
+<div class="obs">
+  <div class="obs-icon">✂️</div>
+  <div class="obs-chip">Warum StyleFace anders ist</div>
+  <h2>Keine Perücken.<br>Keine Montagen.<br><span>Echte Analyse.</span></h2>
+  <p>Andere Apps kleben dir Haare aufs Foto – das sieht billig aus und dein Friseur kann damit nichts anfangen.</p>
+  <div class="obs-box"><p><strong>StyleFace analysiert. Nicht simuliert.</strong><br>Wir vermessen deine Gesichtsform, verstehen deinen Haartyp – und geben dir Empfehlungen die wirklich zu dir passen.</p></div>
+  <div class="obs-dots"><div class="obs-dot on"></div><div class="obs-dot"></div><div class="obs-dot"></div></div>
+  <div class="obs-nav">
+    <button class="obs-skip" onclick="obSkip()">Überspringen</button>
+    <button class="obs-btn" onclick="obNext(1)">Weiter →</button>
   </div>
+</div>
+
+<div class="obs">
+  <div class="obs-icon">⚡</div>
+  <div class="obs-chip">So funktioniert es</div>
+  <h2><span>60 Sekunden.</span><br>Echte Expertise.</h2>
+  <div class="obs-feat"><span class="obs-feat-ico">📸</span><div class="obs-feat-txt"><b>Bis zu 5 Fotos</b>KI analysiert Gesichtsform und Proportionen aus verschiedenen Winkeln.</div></div>
+  <div class="obs-feat"><span class="obs-feat-ico">💇</span><div class="obs-feat-txt"><b>Haar-Fragebogen</b>Wir verstehen deinen Haartyp, Dichte und wie viel Zeit du morgens hast.</div></div>
+  <div class="obs-feat"><span class="obs-feat-ico">💈</span><div class="obs-feat-txt"><b>Friseur-Brief</b>Fachbegriffe und genaue Anweisungen – damit dein Friseur genau weiß was du willst.</div></div>
+  <div class="obs-dots"><div class="obs-dot"></div><div class="obs-dot on"></div><div class="obs-dot"></div></div>
+  <div class="obs-nav">
+    <button class="obs-skip" onclick="obSkip()">Überspringen</button>
+    <button class="obs-btn" onclick="obNext(2)">Weiter →</button>
+  </div>
+</div>
+
+<div class="obs">
+  <div class="obs-icon">🎯</div>
+  <div class="obs-chip">Unser Versprechen</div>
+  <h2>Dein Friseur wird es <span>verstehen.</span></h2>
+  <div class="obs-feat"><span class="obs-feat-ico">✓</span><div class="obs-feat-txt"><b>Machbarkeits-Check</b>Kein Style der mit deinem Haar physikalisch nicht haltbar ist.</div></div>
+  <div class="obs-feat"><span class="obs-feat-ico">✓</span><div class="obs-feat-txt"><b>Ehrliche Analyse</b>Wenn ein Foto zu dunkel ist, sagen wir es.</div></div>
+  <div class="obs-feat"><span class="obs-feat-ico">✓</span><div class="obs-feat-txt"><b>Friseur-tauglich</b>Echte Fachbegriffe – kein Style den kein Friseur schneiden kann.</div></div>
+  <div class="obs-dots"><div class="obs-dot"></div><div class="obs-dot"></div><div class="obs-dot on"></div></div>
+  <div class="obs-nav">
+    <button class="obs-btn" onclick="obSkip()">Los geht's →</button>
+  </div>
+</div>
+
+</div>
 </div>
 
 <header>
   <h1>StyleFace</h1>
   <p>Persönliche Haarberatung · KI-gestützt · Friseur-tauglich</p>
-  <div class="hs">✦ Keine Perücken-Optik. Ehrliche Empfehlungen.</div>
+  <div class="h-strip">✦ Keine Perücken-Optik · Ehrliche Empfehlungen</div>
 </header>
 
 <main>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<div class="aw">
-  <div class="ar"><span class="al2">Analysegenauigkeit</span><span id="ap">0%</span></div>
-  <div class="at"><div class="af" id="af" style="width:0%"></div></div>
-  <div class="ah" id="ah">Füge Fotos oder Angaben hinzu.</div>
+<div class="acc">
+  <div class="acc-row"><span>Analysegenauigkeit</span><span id="ap">0%</span></div>
+  <div class="acc-bar"><div class="acc-fill" id="af"></div></div>
+  <div class="acc-hint" id="ah">Füge Fotos oder Angaben hinzu.</div>
 </div>
 
-<!-- HISTORY -->
 <div id="hist-wrap" style="display:none">
-  <div class="hist-sec">
-    <div class="sh" style="cursor:default;padding:.8rem 1rem">
-      <div class="sl"><div class="si">🕘</div><div><div class="st">Frühere Analysen</div><div class="ss">Gespeichert auf diesem Gerät</div></div></div>
+  <div class="card">
+    <div class="card-head" onclick="tog('hist')">
+      <div class="card-left"><div class="card-ico">🕘</div><div><div class="card-title">Frühere Analysen</div><div class="card-sub">Gespeichert auf diesem Gerät</div></div></div>
+      <div style="display:flex;align-items:center;gap:5px"><span class="chev" id="cv-hist">▼</span></div>
     </div>
-    <div id="hist-list"></div>
-    <button class="hist-clear no-print" onclick="clearAllHist()">🗑 Alle löschen</button>
+    <div class="card-body" id="bd-hist">
+      <div id="hist-list"></div>
+      <button class="hist-clear no-print" onclick="clearHist()">🗑 Alle löschen</button>
+    </div>
   </div>
 </div>
 
-<!-- GENDER -->
-<div class="sec">
-  <div class="sh" onclick="tog('g')">
-    <div class="sl"><div class="si">👤</div><div><div class="st">Für wen?</div><div class="ss">Geschlecht / Identität</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge br" id="bg">Pflicht</span><span class="cv op" id="cg">▼</span></div>
+<div class="card">
+  <div class="card-head" onclick="tog('gen')">
+    <div class="card-left"><div class="card-ico">👤</div><div><div class="card-title">Für wen?</div><div class="card-sub">Geschlecht / Identität</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-r" id="bdg-gen">Pflicht</span><span class="chev op" id="cv-gen">▼</span></div>
   </div>
-  <div class="sb op" id="bdg">
+  <div class="card-body op" id="bd-gen">
     <div class="og">
-      <button class="ob" onclick="pick(this,'gender','male')"><em>🧔</em>Mann</button>
-      <button class="ob" onclick="pick(this,'gender','female')"><em>👩</em>Frau</button>
-      <button class="ob" onclick="pick(this,'gender','nonbinary')"><em>🧑</em>Non-binary</button>
-      <button class="ob" onclick="pick(this,'gender','neutral')"><em>✨</em>Allgemein</button>
+      <button class="ob2" onclick="pick(this,'gender','male')">🧔 Mann</button>
+      <button class="ob2" onclick="pick(this,'gender','female')">👩 Frau</button>
+      <button class="ob2" onclick="pick(this,'gender','nonbinary')">🧑 Non-binary</button>
+      <button class="ob2" onclick="pick(this,'gender','neutral')">✨ Allgemein</button>
     </div>
   </div>
 </div>
 
-<!-- PHOTOS -->
-<div class="sec">
-  <div class="sh" onclick="tog('p')">
-    <div class="sl"><div class="si">📷</div><div><div class="st">Fotos – verschiedene Winkel</div><div class="ss">Mehr Fotos = präzisere Analyse</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge bo" id="bp">Optional</span><span class="cv" id="cp">▼</span></div>
+<div class="card">
+  <div class="card-head" onclick="tog('photos')">
+    <div class="card-left"><div class="card-ico">📷</div><div><div class="card-title">Fotos – verschiedene Winkel</div><div class="card-sub">Mehr Fotos = präzisere Analyse</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-o" id="bdg-photos">Optional</span><span class="chev" id="cv-photos">▼</span></div>
   </div>
-  <div class="sb" id="bdp">
-    <div class="pg">
-      <div class="ps" id="sl-front"><input type="file" accept="image/*" onchange="addPic(event,'front')"><div class="pi"><span>📸</span><b>Vorderansicht</b><small>Frontal – wichtigste!</small></div><img id="pi-front" alt=""><button class="rm" onclick="rmPic(event,'front')">✕</button></div>
-      <div class="ps" id="sl-left"><input type="file" accept="image/*" onchange="addPic(event,'left')"><div class="pi"><span>↖️</span><b>Seite links</b><small>Profil von links</small></div><img id="pi-left" alt=""><button class="rm" onclick="rmPic(event,'left')">✕</button></div>
-      <div class="ps" id="sl-right"><input type="file" accept="image/*" onchange="addPic(event,'right')"><div class="pi"><span>↗️</span><b>Seite rechts</b><small>Profil von rechts</small></div><img id="pi-right" alt=""><button class="rm" onclick="rmPic(event,'right')">✕</button></div>
-      <div class="ps" id="sl-top"><input type="file" accept="image/*" onchange="addPic(event,'top')"><div class="pi"><span>⬆️</span><b>Von oben</b><small>Haaransatz sichtbar</small></div><img id="pi-top" alt=""><button class="rm" onclick="rmPic(event,'top')">✕</button></div>
+  <div class="card-body" id="bd-photos">
+    <div class="pgrid">
+      <div class="pslot" id="sl-front"><input type="file" accept="image/*" onchange="addPic(event,'front')"><div class="pslot-lbl"><span>📸</span><b>Vorderansicht</b><small>Frontal – wichtigste!</small></div><img id="pi-front" alt=""><button class="rm" onclick="rmPic(event,'front')">✕</button></div>
+      <div class="pslot" id="sl-left"><input type="file" accept="image/*" onchange="addPic(event,'left')"><div class="pslot-lbl"><span>↖️</span><b>Seite links</b><small>Profil links</small></div><img id="pi-left" alt=""><button class="rm" onclick="rmPic(event,'left')">✕</button></div>
+      <div class="pslot" id="sl-right"><input type="file" accept="image/*" onchange="addPic(event,'right')"><div class="pslot-lbl"><span>↗️</span><b>Seite rechts</b><small>Profil rechts</small></div><img id="pi-right" alt=""><button class="rm" onclick="rmPic(event,'right')">✕</button></div>
+      <div class="pslot" id="sl-top"><input type="file" accept="image/*" onchange="addPic(event,'top')"><div class="pslot-lbl"><span>⬆️</span><b>Von oben</b><small>Haaransatz sichtbar</small></div><img id="pi-top" alt=""><button class="rm" onclick="rmPic(event,'top')">✕</button></div>
     </div>
-    <div class="ps pw" id="sl-hairline"><input type="file" accept="image/*" onchange="addPic(event,'hairline')"><div class="pi"><span>🔎</span><b>Haaransatz vorne</b><small>Haare zurückhalten – Ansatz muss sichtbar sein. Wichtig bei langen Haaren!</small></div><img id="pi-hairline" alt=""><button class="rm" onclick="rmPic(event,'hairline')">✕</button></div>
-    <div class="pt">💡 Kein Filter, gutes Licht. Frontfoto ist am wichtigsten – weitere Winkel verfeinern die Analyse.</div>
+    <div class="pslot pslot-wide" id="sl-hairline"><input type="file" accept="image/*" onchange="addPic(event,'hairline')"><div class="pslot-lbl"><span>🔎</span><b>Haaransatz vorne</b><small>Haare zurückhalten – wichtig bei langen Haaren!</small></div><img id="pi-hairline" alt=""><button class="rm" onclick="rmPic(event,'hairline')">✕</button></div>
+    <div class="ptip">💡 Kein Filter, gutes Licht. Frontfoto ist am wichtigsten.</div>
   </div>
 </div>
 
-<!-- FACE -->
-<div class="sec">
-  <div class="sh" onclick="tog('f')">
-    <div class="sl"><div class="si">🔍</div><div><div class="st">Gesichtsmerkmale</div><div class="ss">Form, Stirn, Kiefer, Haaransatz</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge bo" id="bf">Optional</span><span class="cv" id="cf">▼</span></div>
+<div class="card">
+  <div class="card-head" onclick="tog('face')">
+    <div class="card-left"><div class="card-ico">🔍</div><div><div class="card-title">Gesichtsmerkmale</div><div class="card-sub">Form, Stirn, Kiefer, Haaransatz</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-o" id="bdg-face">Optional</span><span class="chev" id="cv-face">▼</span></div>
   </div>
-  <div class="sb" id="bdf">
+  <div class="card-body" id="bd-face">
     <div class="fg">
-      <label class="fl">Gesichtsform</label><span class="fs2">Kein Foto? Dann bitte hier angeben.</span>
+      <label class="flabel">Gesichtsform</label>
+      <span class="fsub">Kein Foto? Hier bitte angeben.</span>
       <div class="og">
-        <button class="ob" onclick="pick(this,'faceShape','oval')"><em>⬭</em>Oval</button>
-        <button class="ob" onclick="pick(this,'faceShape','round')"><em>⬤</em>Rund</button>
-        <button class="ob" onclick="pick(this,'faceShape','square')"><em>⬛</em>Quadratisch</button>
-        <button class="ob" onclick="pick(this,'faceShape','heart')"><em>♥</em>Herzförmig</button>
-        <button class="ob" onclick="pick(this,'faceShape','diamond')"><em>◆</em>Diamantförmig</button>
-        <button class="ob" onclick="pick(this,'faceShape','oblong')"><em>▬</em>Länglich</button>
-        <button class="ob" onclick="pick(this,'faceShape','triangle')"><em>▽</em>Dreieckig</button>
-        <button class="ob" onclick="pick(this,'faceShape','unknown')"><em>🤷</em>Weiß nicht</button>
+        <button class="ob2" onclick="pick(this,'faceShape','oval')">⬭ Oval</button>
+        <button class="ob2" onclick="pick(this,'faceShape','round')">⬤ Rund</button>
+        <button class="ob2" onclick="pick(this,'faceShape','square')">⬛ Quadratisch</button>
+        <button class="ob2" onclick="pick(this,'faceShape','heart')">♥ Herzförmig</button>
+        <button class="ob2" onclick="pick(this,'faceShape','diamond')">◆ Diamantförmig</button>
+        <button class="ob2" onclick="pick(this,'faceShape','oblong')">▬ Länglich</button>
+        <button class="ob2" onclick="pick(this,'faceShape','triangle')">▽ Dreieckig</button>
+        <button class="ob2" onclick="pick(this,'faceShape','unknown')">🤷 Weiß nicht</button>
       </div>
     </div>
-    <div class="fg"><label class="fl">Stirnbreite</label><div class="og c3"><button class="ob" onclick="pick(this,'forehead','narrow')">Schmal</button><button class="ob" onclick="pick(this,'forehead','medium')">Mittel</button><button class="ob" onclick="pick(this,'forehead','wide')">Breit</button></div></div>
-    <div class="fg"><label class="fl">Kieferlinie</label><div class="og c3"><button class="ob" onclick="pick(this,'jaw','soft')">Weich</button><button class="ob" onclick="pick(this,'jaw','medium')">Mittel</button><button class="ob" onclick="pick(this,'jaw','strong')">Markant</button></div></div>
-    <div class="fg"><label class="fl">Haaransatz</label><div class="og c3"><button class="ob" onclick="pick(this,'hairline','straight')">Gerade</button><button class="ob" onclick="pick(this,'hairline','widow')">Witwenspitze</button><button class="ob" onclick="pick(this,'hairline','receding')">Zurückweichend</button></div></div>
+    <div class="fg"><label class="flabel">Stirn</label><div class="og c3"><button class="ob2" onclick="pick(this,'forehead','narrow')">Schmal</button><button class="ob2" onclick="pick(this,'forehead','medium')">Mittel</button><button class="ob2" onclick="pick(this,'forehead','wide')">Breit</button></div></div>
+    <div class="fg"><label class="flabel">Kiefer</label><div class="og c3"><button class="ob2" onclick="pick(this,'jaw','soft')">Weich</button><button class="ob2" onclick="pick(this,'jaw','medium')">Mittel</button><button class="ob2" onclick="pick(this,'jaw','strong')">Markant</button></div></div>
+    <div class="fg"><label class="flabel">Haaransatz</label><div class="og c3"><button class="ob2" onclick="pick(this,'hairline','straight')">Gerade</button><button class="ob2" onclick="pick(this,'hairline','widow')">Witwenspitze</button><button class="ob2" onclick="pick(this,'hairline','receding')">Zurückweichend</button></div></div>
   </div>
 </div>
 
-<!-- HAIR -->
-<div class="sec">
-  <div class="sh" onclick="tog('h')">
-    <div class="sl"><div class="si">💇</div><div><div class="st">Haartyp & Eigenschaften</div><div class="ss">Entscheidend für Machbarkeit</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge bo" id="bh">Optional</span><span class="cv" id="ch">▼</span></div>
+<div class="card">
+  <div class="card-head" onclick="tog('hair')">
+    <div class="card-left"><div class="card-ico">💇</div><div><div class="card-title">Haartyp & Eigenschaften</div><div class="card-sub">Entscheidend für Machbarkeit</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-o" id="bdg-hair">Optional</span><span class="chev" id="cv-hair">▼</span></div>
   </div>
-  <div class="sb" id="bdh">
-    <div class="fg"><label class="fl">Haarstruktur</label><div class="og"><button class="ob" onclick="pick(this,'texture','straight')">Glatt</button><button class="ob" onclick="pick(this,'texture','wavy')">Wellig</button><button class="ob" onclick="pick(this,'texture','curly')">Lockig</button><button class="ob" onclick="pick(this,'texture','coily')">Sehr lockig / Afro</button></div></div>
-    <div class="fg"><label class="fl">Haardichte</label><div class="og c3"><button class="ob" onclick="pick(this,'density','thin')">Dünn / fein</button><button class="ob" onclick="pick(this,'density','medium')">Mittel</button><button class="ob" onclick="pick(this,'density','thick')">Dicht</button></div></div>
-    <div class="fg"><label class="fl">Haarlänge aktuell</label><div class="og c3"><button class="ob" onclick="pick(this,'length','short')">Kurz</button><button class="ob" onclick="pick(this,'length','medium')">Mittel</button><button class="ob" onclick="pick(this,'length','long')">Lang</button></div></div>
-    <div class="fg"><label class="fl">Kopfhaut</label><div class="og c3"><button class="ob" onclick="pick(this,'scalp','normal')">Normal</button><button class="ob" onclick="pick(this,'scalp','oily')">Fettig</button><button class="ob" onclick="pick(this,'scalp','dry')">Trocken</button></div></div>
+  <div class="card-body" id="bd-hair">
+    <div class="fg"><label class="flabel">Haarstruktur</label><div class="og"><button class="ob2" onclick="pick(this,'texture','straight')">Glatt</button><button class="ob2" onclick="pick(this,'texture','wavy')">Wellig</button><button class="ob2" onclick="pick(this,'texture','curly')">Lockig</button><button class="ob2" onclick="pick(this,'texture','coily')">Sehr lockig</button></div></div>
+    <div class="fg"><label class="flabel">Haardichte</label><div class="og c3"><button class="ob2" onclick="pick(this,'density','thin')">Dünn</button><button class="ob2" onclick="pick(this,'density','medium')">Mittel</button><button class="ob2" onclick="pick(this,'density','thick')">Dicht</button></div></div>
+    <div class="fg"><label class="flabel">Haarlänge</label><div class="og c3"><button class="ob2" onclick="pick(this,'length','short')">Kurz</button><button class="ob2" onclick="pick(this,'length','medium')">Mittel</button><button class="ob2" onclick="pick(this,'length','long')">Lang</button></div></div>
+    <div class="fg"><label class="flabel">Kopfhaut</label><div class="og c3"><button class="ob2" onclick="pick(this,'scalp','normal')">Normal</button><button class="ob2" onclick="pick(this,'scalp','oily')">Fettig</button><button class="ob2" onclick="pick(this,'scalp','dry')">Trocken</button></div></div>
+    <div class="fg"><label class="flabel">Haarfarbe</label><div class="og"><button class="ob2" onclick="pick(this,'hairColor','light')">Hell / blond</button><button class="ob2" onclick="pick(this,'hairColor','medium')">Mittelbraun</button><button class="ob2" onclick="pick(this,'hairColor','dark')">Dunkelbraun</button><button class="ob2" onclick="pick(this,'hairColor','grey')">Grau / weiß</button></div></div>
     <div class="fg">
-      <label class="fl">Haarprobleme <span style="font-weight:300;color:var(--mu)">(Mehrfachauswahl)</span></label>
+      <label class="flabel">Haarprobleme</label>
       <div class="og">
-        <button class="ob multi" onclick="tmulti(this,'problems','thinning')">Haarausfall</button>
-        <button class="ob multi" onclick="tmulti(this,'problems','frizz')">Viel Frizz</button>
-        <button class="ob multi" onclick="tmulti(this,'problems','damaged')">Geschädigt</button>
-        <button class="ob multi" onclick="tmulti(this,'problems','colored')">Gefärbt</button>
-        <button class="ob multi" onclick="tmulti(this,'problems','cowlicks')">Wirbel</button>
-        <button class="ob multi" onclick="tmulti(this,'problems','none')">Keine</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','thinning')">Haarausfall</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','frizz')">Frizz</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','damaged')">Geschädigt</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','colored')">Gefärbt</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','cowlicks')">Wirbel</button>
+        <button class="ob2 multi" onclick="tmulti(this,'problems','none')">Keine</button>
       </div>
     </div>
-    <div class="fg"><label class="fl">Naturfarbe</label><div class="og"><button class="ob" onclick="pick(this,'hairColor','light')">Hell / blond</button><button class="ob" onclick="pick(this,'hairColor','medium')">Mittelbraun</button><button class="ob" onclick="pick(this,'hairColor','dark')">Dunkelbraun / schwarz</button><button class="ob" onclick="pick(this,'hairColor','grey')">Grau / weiß</button><button class="ob" onclick="pick(this,'hairColor','red')">Rot / kupfer</button></div></div>
   </div>
 </div>
 
-<!-- LIFESTYLE -->
-<div class="sec">
-  <div class="sh" onclick="tog('l')">
-    <div class="sl"><div class="si">🎨</div><div><div class="st">Lifestyle & Stil</div><div class="ss">Für alltagstaugliche Empfehlungen</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge bo" id="bl">Optional</span><span class="cv" id="cl">▼</span></div>
+<div class="card">
+  <div class="card-head" onclick="tog('life')">
+    <div class="card-left"><div class="card-ico">🎨</div><div><div class="card-title">Lifestyle & Stil</div><div class="card-sub">Für alltagstaugliche Empfehlungen</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-o" id="bdg-life">Optional</span><span class="chev" id="cv-life">▼</span></div>
   </div>
-  <div class="sb" id="bdl">
-    <div class="fg"><label class="fl">Persönlicher Stil</label><div class="og"><button class="ob" onclick="pick(this,'style','classic')">Klassisch / Elegant</button><button class="ob" onclick="pick(this,'style','casual')">Casual / Entspannt</button><button class="ob" onclick="pick(this,'style','trendy')">Modern / Trendy</button><button class="ob" onclick="pick(this,'style','creative')">Kreativ / Individuell</button><button class="ob" onclick="pick(this,'style','sporty')">Sportlich</button><button class="ob" onclick="pick(this,'style','professional')">Business</button></div></div>
-    <div class="fg"><label class="fl">Pflegeaufwand täglich</label><div class="og c3"><button class="ob" onclick="pick(this,'time','minimal')">Wenig (5 Min.)</button><button class="ob" onclick="pick(this,'time','moderate')">Mittel (15 Min.)</button><button class="ob" onclick="pick(this,'time','high')">Viel (20+ Min.)</button></div></div>
-    <div class="fg"><label class="fl">Altersgruppe</label><div class="og c3"><button class="ob" onclick="pick(this,'age','teen')">Unter 20</button><button class="ob" onclick="pick(this,'age','20s')">20–29</button><button class="ob" onclick="pick(this,'age','30s')">30–39</button><button class="ob" onclick="pick(this,'age','40s')">40–49</button><button class="ob" onclick="pick(this,'age','50plus')">50+</button></div></div>
-    <div class="fg"><label class="fl">Wünsche / Vorbilder</label><textarea id="insp" placeholder="z.B. 'Wie David Beckham', 'Haaransatz kaschieren', 'Eher low-maintenance'..." oninput="calcAcc()"></textarea></div>
-  </div>
-</div>
-
-<!-- BEARD -->
-<div class="sec">
-  <div class="sh" onclick="tog('b')">
-    <div class="sl"><div class="si">🧔</div><div><div class="st">Bart-Empfehlungen</div><div class="ss">Optional – für alle die Bart wollen</div></div></div>
-    <div style="display:flex;align-items:center;gap:6px"><span class="badge bo" id="bb2">Optional</span><span class="cv" id="cb">▼</span></div>
-  </div>
-  <div class="sb" id="bdb">
-    <div class="fg"><label class="fl">Bartempfehlungen gewünscht?</label><div class="og c3"><button class="ob" onclick="pick(this,'wantBeard','yes')">Ja</button><button class="ob" onclick="pick(this,'wantBeard','maybe')">Vielleicht</button><button class="ob" onclick="pick(this,'wantBeard','no')">Nein</button></div></div>
-    <div class="fg"><label class="fl">Bartwuchs</label><div class="og c3"><button class="ob" onclick="pick(this,'beardGrowth','light')">Leicht / lückig</button><button class="ob" onclick="pick(this,'beardGrowth','medium')">Mittel</button><button class="ob" onclick="pick(this,'beardGrowth','full')">Dicht / voll</button></div></div>
+  <div class="card-body" id="bd-life">
+    <div class="fg"><label class="flabel">Stil</label><div class="og"><button class="ob2" onclick="pick(this,'style','classic')">Klassisch</button><button class="ob2" onclick="pick(this,'style','casual')">Casual</button><button class="ob2" onclick="pick(this,'style','trendy')">Modern</button><button class="ob2" onclick="pick(this,'style','creative')">Kreativ</button><button class="ob2" onclick="pick(this,'style','sporty')">Sportlich</button><button class="ob2" onclick="pick(this,'style','professional')">Business</button></div></div>
+    <div class="fg"><label class="flabel">Pflegeaufwand</label><div class="og c3"><button class="ob2" onclick="pick(this,'time','minimal')">5 Min.</button><button class="ob2" onclick="pick(this,'time','moderate')">15 Min.</button><button class="ob2" onclick="pick(this,'time','high')">20+ Min.</button></div></div>
+    <div class="fg"><label class="flabel">Alter</label><div class="og c3"><button class="ob2" onclick="pick(this,'age','teen')">Unter 20</button><button class="ob2" onclick="pick(this,'age','20s')">20–29</button><button class="ob2" onclick="pick(this,'age','30s')">30–39</button><button class="ob2" onclick="pick(this,'age','40s')">40–49</button><button class="ob2" onclick="pick(this,'age','50plus')">50+</button></div></div>
+    <div class="fg"><label class="flabel">Wünsche / Vorbilder</label><textarea id="insp" placeholder="z.B. 'Wie David Beckham', 'Pflegeleicht', 'Haaransatz kaschieren'..." oninput="calcAcc()"></textarea></div>
   </div>
 </div>
 
-<div class="err" id="main-err"></div>
-<div class="cta">
-  <button class="go" onclick="go()">Analyse starten →</button>
-  <div class="gh" id="gh">Gib mindestens Geschlecht an oder lade ein Foto hoch.</div>
+<div class="card">
+  <div class="card-head" onclick="tog('beard')">
+    <div class="card-left"><div class="card-ico">🧔</div><div><div class="card-title">Bart-Empfehlungen</div><div class="card-sub">Optional</div></div></div>
+    <div style="display:flex;align-items:center;gap:5px"><span class="bdg bdg-o" id="bdg-beard">Optional</span><span class="chev" id="cv-beard">▼</span></div>
+  </div>
+  <div class="card-body" id="bd-beard">
+    <div class="fg"><label class="flabel">Bart gewünscht?</label><div class="og c3"><button class="ob2" onclick="pick(this,'wantBeard','yes')">Ja</button><button class="ob2" onclick="pick(this,'wantBeard','maybe')">Vielleicht</button><button class="ob2" onclick="pick(this,'wantBeard','no')">Nein</button></div></div>
+    <div class="fg"><label class="flabel">Bartwuchs</label><div class="og c3"><button class="ob2" onclick="pick(this,'beardGrowth','light')">Leicht</button><button class="ob2" onclick="pick(this,'beardGrowth','medium')">Mittel</button><button class="ob2" onclick="pick(this,'beardGrowth','full')">Dicht</button></div></div>
+  </div>
 </div>
 
-<div id="loading"><div class="spin"></div><div id="lt">Analysiere...</div><div style="color:var(--mu);font-size:.78rem;margin-top:.35rem">Erstelle friseur-taugliche Empfehlungen</div></div>
+<div class="err-msg" id="merr"></div>
+<button class="go-btn no-print" onclick="goAnalyze()">Analyse starten →</button>
+<div class="go-hint" id="go-hint">Gib mindestens Geschlecht an oder lade ein Foto hoch.</div>
+
+<div id="loading"><div class="spin"></div><div id="lt">Analysiere...</div></div>
 
 <div id="results">
-  <div id="rh-wrap"></div>
-  <div class="result-actions no-print">
-    <button class="act-btn" onclick="downloadPDF()">📄 Als PDF</button>
-    <button class="act-btn" onclick="shareResult()">🔗 Teilen</button>
+  <div class="res-top">
+    <h2>Deine Empfehlungen</h2>
+    <div id="r-face-badge"></div>
+    <p id="r-face-desc"></p>
+  </div>
+  <div class="conf-card" id="r-conf"></div>
+  <div class="res-actions no-print">
+    <button class="act-btn" onclick="window.print()">📄 PDF</button>
+    <button class="act-btn" onclick="shareIt()">🔗 Teilen</button>
     <button class="act-btn" onclick="location.reload()">↩ Neu</button>
   </div>
-  <div class="hn"><strong>Warum keine Vorschau-Fotos?</strong> Andere Apps legen Frisuren wie Perücken über dein Gesicht – unrealistisch, verzerrt deine Züge, zeigt oft physikalisch unmögliche Styles. Unsere Empfehlungen sind ehrlich und friseur-tauglich.</div>
-  <div id="rhs"></div>
-  <div id="rbs"></div>
-  <div id="rav"></div>
-  <button class="rb no-print" onclick="location.reload()">↩ Neu starten</button>
+  <div style="background:#fff;border:1px solid #E5DDD5;border-radius:11px;padding:.75rem .9rem;margin-bottom:1.1rem;font-size:.79rem;color:#7A6E65;line-height:1.55">
+    <strong style="color:#1C1612">Warum keine Vorschau-Fotos?</strong> Andere Apps legen Frisuren wie Perücken übers Gesicht – unrealistisch und oft nicht umsetzbar. Unsere Empfehlungen sind ehrlich und friseur-tauglich.
+  </div>
+  <div id="r-hair"></div>
+  <div id="r-beard"></div>
+  <div id="r-avoid"></div>
+  <button class="rst-btn no-print" onclick="location.reload()">↩ Neu starten</button>
 </div>
 
 </main>
 
 <script>
-var A={}, MA={problems:new Set()}, PB={}, KEY='';
-
-// ══════════════════════════════════════════════════
-// STYLE DATABASE – 30 getaggte Frisuren
-// ══════════════════════════════════════════════════
-var STYLE_DB = [
-  // ── MÄNNER KURZ ──
-  {id:'textured-crop', name:'Textured Crop', gender:['male','neutral'],
-   face:['eckig','quadratisch','oval'], hairType:[1,2], density:['mittel','dick'],
-   effort:'low', tags:['kurz','modern','business','casual'],
-   description:'Kurzer Schnitt mit texturierter Oberfläche, eng an den Seiten.',
-   technique:'Scissors over comb an den Seiten, Point Cutting oben für Textur. Seiten: 1–2 cm, Oben: 4–6 cm.',
-   products:'Mattcreme oder Texturpaste, erbsengroße Menge ins handtuchtrockene Haar.',
-   interval:'alle 4–5 Wochen',
-   barberAngles:['Seiten sehr kurz mit Übergang', 'Oben unordentlich texturiert', 'Nacken clean rasiert'],
-   barberTerms:['Point Cutting','Scissor over Comb','Texturing','Clean Neckline'],
-   proportions:['neutral']},
-
-  {id:'buzz-cut', name:'Buzz Cut', gender:['male','neutral'],
-   face:['oval','eckig','rund'], hairType:[1,2,3], density:['fein','mittel','dick'],
-   effort:'low', tags:['kurz','minimalistisch','sportlich'],
-   description:'Gleichmäßig kurz geschnitten, pflegeleicht und zeitlos.',
-   technique:'Clipper Grade 1–3 (3–9 mm) gleichmäßig über den gesamten Kopf.',
-   products:'Kein Produkt nötig, ggf. leichtes Kopfhautöl.',
-   interval:'alle 2–3 Wochen',
-   barberAngles:['Gleichmäßige Länge gesamt','Keine harten Übergänge'],
-   barberTerms:['Clipper Cut','Grade 2','Induction Cut'],
-   proportions:['neutral']},
-
-  {id:'undercut', name:'Classic Undercut', gender:['male','neutral'],
-   face:['oval','herz','diamant'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['kurz','klassisch','elegant','business'],
-   description:'Oben lang, Seiten und Nacken kurz rasiert – klare Trennung.',
-   technique:'Seiten und Nacken mit Clipper Grade 0–1 (bis 3 mm), Oben 6–10 cm für Styling.',
-   products:'Pomade oder starkes Gel für klare Linie.',
-   interval:'alle 3–4 Wochen',
-   barberAngles:['Harte Linie zwischen lang und kurz','Seiten sehr kurz','Oben nach hinten gestylt'],
-   barberTerms:['Disconnected Undercut','Hard Part','High Fade'],
-   proportions:['hohe_stirn']},
-
-  {id:'taper-fade', name:'Taper Fade', gender:['male','neutral'],
-   face:['oval','rund','herz'], hairType:[1,2,3], density:['mittel','dick'],
-   effort:'medium', tags:['kurz','modern','streetstyle','sportlich'],
-   description:'Fließender Übergang von kurz am Nacken zu länger oben.',
-   technique:'Low/Mid/High Fade nach Wunsch. Clipper Blending mit verschiedenen Guards.',
-   products:'Leichte Pomade oder Styling Cream.',
-   interval:'alle 2–3 Wochen',
-   barberAngles:['Sauberer Fade-Übergang','Nacken rasiert','Oben nach Wunsch'],
-   barberTerms:['Skin Fade','Low Fade','Mid Fade','High Fade','Blending'],
-   proportions:['breite_kiefer']},
-
-  {id:'pompadour', name:'Modern Pompadour', gender:['male','neutral'],
-   face:['eckig','quadratisch','rund'], hairType:[1,2], density:['mittel','dick'],
-   effort:'high', tags:['lang-oben','retro','elegant','volumen'],
-   description:'Voluminöse Front nach oben gestylt, Seiten kurz – klassisch und ausdrucksstark.',
-   technique:'Seiten kurz (Fade oder Taper), Oben 8–12 cm. Front mit Föhn nach oben.',
-   products:'Starke Pomade oder Mousse + Föhn für Volumen.',
-   interval:'alle 3–4 Wochen',
-   barberAngles:['Front hoch gestylt','Seiten eng','Glatter Übergang hinten'],
-   barberTerms:['Pompadour','Volume Blow-dry','Side Part','Taper Sides'],
-   proportions:['kurzer_hals']},
-
-  {id:'quiff', name:'Textured Quiff', gender:['male','neutral'],
-   face:['oval','herz','diamant'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['lang-oben','modern','vielseitig'],
-   description:'Lockeres Volumen vorne oben, natürlicher als Pompadour.',
-   technique:'Seiten kurz bis mittel, Oben 7–10 cm. Föhn mit Rundbürste nach vorne-oben.',
-   products:'Volumenpaste oder leichte Pomade.',
-   interval:'alle 4–5 Wochen',
-   barberAngles:['Front locker nach vorne','Seiten strukturiert','Nacken sauber'],
-   barberTerms:['Quiff','Blow-dry Volume','Scissor Taper'],
-   proportions:['neutral']},
-
-  {id:'caesar', name:'Caesar Cut', gender:['male','neutral'],
-   face:['rund','oval','eckig'], hairType:[1,2], density:['fein','mittel'],
-   effort:'low', tags:['kurz','klassisch','kaschiert-haaransatz'],
-   description:'Gleichmäßig kurz mit waagrechtem Pony – kaschiert zurückweichenden Haaransatz.',
-   technique:'Gleichmäßig 2–4 cm, Pony gerade nach vorne. Clipper für Seiten und Nacken.',
-   products:'Leichtes Wachs oder keine.',
-   interval:'alle 3–4 Wochen',
-   barberAngles:['Gerader Pony','Einheitliche Länge','Sauberer Nacken'],
-   barberTerms:['Caesar Cut','Fringe','Uniform Length'],
-   proportions:['hohe_stirn','zurückweichend']},
-
-  {id:'french-crop', name:'French Crop', gender:['male','neutral'],
-   face:['oval','rund','herz'], hairType:[1,2,3], density:['fein','mittel'],
-   effort:'low', tags:['kurz','europäisch','modern','kaschiert-haaransatz'],
-   description:'Kurzer Crop mit texturiertem Pony – vielseitig und pflegeleicht.',
-   technique:'Seiten kurz (Fade), Oben 3–5 cm, leichter Pony nach vorne texturiert.',
-   products:'Texturpaste oder Mattcreme.',
-   interval:'alle 3–4 Wochen',
-   barberAngles:['Texturierter Pony','Fade an Seiten','Clean Neckline'],
-   barberTerms:['French Crop','Textured Fringe','Skin Fade'],
-   proportions:['hohe_stirn']},
-
-  // ── MÄNNER LANG ──
-  {id:'curtains', name:'Curtains / Middle Part', gender:['male','neutral'],
-   face:['oval','eckig','diamant'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['mittel-lang','retro','90s','romantisch'],
-   description:'Mittellange Haare mit Mittelscheitel – elegant und zeitlos.',
-   technique:'Länge 15–25 cm, Seiten leicht kürzer. Scheitel in der Mitte, nach beiden Seiten fallen lassen.',
-   products:'Leichtes Öl oder Leave-in für Glanz.',
-   interval:'alle 6–8 Wochen',
-   barberAngles:['Mittelscheitel','Seiten etwas kürzer','Enden leicht getrimmt'],
-   barberTerms:['Curtains','Centre Part','Soft Layers','Face Framing'],
-   proportions:['breite_kiefer']},
-
-  {id:'man-bun', name:'Man Bun', gender:['male','neutral'],
-   face:['oval','herz','eckig'], hairType:[1,2,3], density:['mittel','dick'],
-   effort:'low', tags:['lang','casual','praktisch'],
-   description:'Langes Haar zum Bun gebunden – praktisch und ausdrucksstark.',
-   technique:'Mindestlänge 20–25 cm für Bun. Seiten optional kurz (Undercut) oder gleiche Länge.',
-   products:'Haaröl oder Glättcreme für Geschmeidigkeit.',
-   interval:'alle 8–12 Wochen',
-   barberAngles:['Enden regelmäßig trimmen','Optional: Undercut Seiten'],
-   barberTerms:['Man Bun','Half-Up Bun','Undercut Bun'],
-   proportions:['neutral']},
-
-  {id:'slick-back', name:'Slick Back', gender:['male','neutral'],
-   face:['oval','eckig','quadratisch'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['lang-oben','elegant','business','klassisch'],
-   description:'Haar nach hinten gekämmt – zeitlos elegant für Business und Events.',
-   technique:'Oben 10–15 cm, Seiten kurz oder mittel. Mit Kamm nach hinten.',
-   products:'Starke Pomade oder Gel für starken Halt.',
-   interval:'alle 4–6 Wochen',
-   barberAngles:['Alles nach hinten','Seiten sauber','Optional: Seitenpart'],
-   barberTerms:['Slick Back','Side Part','Pomade Hold','Taper Sides'],
-   proportions:['neutral']},
-
-  // ── FRAUEN KURZ ──
-  {id:'pixie', name:'Pixie Cut', gender:['female','neutral'],
-   face:['oval','herz','diamant'], hairType:[1,2], density:['fein','mittel'],
-   effort:'low', tags:['kurz','mutig','modern','gesicht-framing'],
-   description:'Sehr kurzer, femininer Schnitt mit Textur – betont Gesichtszüge.',
-   technique:'Seiten und Nacken 1–3 cm, Oben 4–7 cm. Point Cutting für Textur.',
-   products:'Leichtes Wachs oder Texturspray.',
-   interval:'alle 4–6 Wochen',
-   barberAngles:['Kurze Seiten','Texturiertes Oberteil','Sauberer Nacken'],
-   barberTerms:['Pixie Cut','Point Cutting','Graduated Neckline'],
-   proportions:['breite_kiefer','kurzer_hals']},
-
-  {id:'bob-classic', name:'Classic Bob', gender:['female','neutral'],
-   face:['oval','rund','herz'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['kurz-mittel','klassisch','zeitlos','business'],
-   description:'Chin-Length Bob – klassisch, vielseitig und immer elegant.',
-   technique:'Gleichmäßige Länge auf Kinnhöhe, leicht eingedreht. Graduation im Nacken.',
-   products:'Rundbürste + Föhn für glatten Finish.',
-   interval:'alle 6–8 Wochen',
-   barberAngles:['Kinnlänge vorne','Graduation hinten','Inneneingedreht'],
-   barberTerms:['One-Length Bob','Graduation','Blow-Dry Smooth','Internal Layering'],
-   proportions:['breite_kiefer']},
-
-  {id:'lob', name:'Long Bob (Lob)', gender:['female','neutral'],
-   face:['oval','rund','eckig','herz'], hairType:[1,2,3], density:['mittel','dick'],
-   effort:'medium', tags:['mittel','vielseitig','modern','allrounder'],
-   description:'Schulterlanger Bob – der vielseitigste Haarschnitt überhaupt.',
-   technique:'Länge auf Schulter bis Schlüsselbein. Leichte Layers für Bewegung.',
-   products:'Glatteisen oder Lockenstab für Styling-Varianten.',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Schulterlänge','Soft Layers','Optional: Face Framing'],
-   barberTerms:['Long Bob','Soft Layers','Point Cut Ends','Face Framing Layers'],
-   proportions:['neutral']},
-
-  {id:'shag', name:'Shag Cut', gender:['female','neutral'],
-   face:['oval','herz','diamant'], hairType:[2,3], density:['mittel','dick'],
-   effort:'medium', tags:['mittel-lang','70s','rockig','volumen','lockig'],
-   description:'Viel Textur und Layers – perfekt für welliges und lockiges Haar.',
-   technique:'Viele Layers durch die gesamte Länge. Curtain Bangs optional.',
-   products:'Texturspray oder Curl Cream für natürliche Definition.',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Viele Layers','Curtain Bangs','Texturierte Enden'],
-   barberTerms:['Shag Cut','Razor Cutting','Point Cut Layers','Curtain Bangs'],
-   proportions:['hohe_stirn']},
-
-  {id:'wolf-cut', name:'Wolf Cut', gender:['female','neutral'],
-   face:['oval','herz','diamant','eckig'], hairType:[2,3,4], density:['mittel','dick'],
-   effort:'medium', tags:['lang','trendy','volumen','layers','tiktok'],
-   description:'Kombination aus Mullet und Shag – viel Volumen und Textur.',
-   technique:'Kurze Layers oben (Volumen), längere unten. Viel Point Cutting.',
-   products:'Mousse + Diffuser für Locken, oder Texturspray für Wellen.',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Kurze Crown Layers','Lange Body Layers','Curtain Bangs optional'],
-   barberTerms:['Wolf Cut','Curtain Bangs','Disconnected Layers','Point Cutting'],
-   proportions:['neutral']},
-
-  {id:'curtain-bangs', name:'Long + Curtain Bangs', gender:['female','neutral'],
-   face:['eckig','quadratisch','rund'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['lang','romantisch','gesicht-framing','stirn-kaschieren'],
-   description:'Langes Haar mit sanften Curtain Bangs – kaschiert breite Stirn.',
-   technique:'Pony aus Mitte geteilt, nach beiden Seiten fallend. Länge beliebig.',
-   products:'Rundbürste + Föhn für Pony-Form.',
-   interval:'alle 6–8 Wochen (Pony kürzer)',
-   barberAngles:['Mittelgeteilter Pony','Fließend in Länge','Face Framing'],
-   barberTerms:['Curtain Bangs','Centre Part','Face Framing','Soft Layers'],
-   proportions:['hohe_stirn','breite_stirn']},
-
-  // ── LOCKIGES HAAR ──
-  {id:'wash-go', name:'Wash & Go (Natural Curls)', gender:['female','male','neutral'],
-   face:['oval','rund','herz'], hairType:[3,4], density:['mittel','dick'],
-   effort:'low', tags:['natürlich','lockig','afro','pflegeleicht'],
-   description:'Natürliche Locken in ihrer vollen Form – kein Glätten nötig.',
-   technique:'Dusting (Spitzen trimmen) alle 8–12 Wochen. Shape Cut für gleichmäßige Form.',
-   products:'Leave-in Conditioner + Curl Defining Cream + Diffuser.',
-   interval:'alle 8–12 Wochen',
-   barberAngles:['Gleichmäßige runde Form','Spitzen regelmäßig trimmen'],
-   barberTerms:['Curl Cut','Dry Cut','Dusting','Shape Cut','DevaCut'],
-   proportions:['neutral']},
-
-  {id:'tapered-afro', name:'Tapered Afro', gender:['male','neutral'],
-   face:['oval','rund','eckig'], hairType:[3,4], density:['dick'],
-   effort:'medium', tags:['afro','kurz-mittel','modern','volumen'],
-   description:'Afro mit kurzen, sauberen Seiten – modern und gepflegt.',
-   technique:'Seiten kurz (Taper/Fade), Afro oben in Form gehalten.',
-   products:'Afro Pick für Form, Moisturizer für Pflege.',
-   interval:'alle 3–4 Wochen',
-   barberAngles:['Runde Afro-Form oben','Saubere Taper Seiten','Definierte Kontur'],
-   barberTerms:['Taper Fade','Afro Shape','Line Up','Hard Part'],
-   proportions:['neutral']},
-
-  {id:'defined-curls', name:'Defined Curl Cut', gender:['female','neutral'],
-   face:['oval','herz','diamant'], hairType:[2,3], density:['mittel','dick'],
-   effort:'medium', tags:['locken','schulter-lang','natürlich','romantisch'],
-   description:'Schulterlanges Haar mit definierten Locken und Layers.',
-   technique:'Curl-by-Curl Schnitt (DevaCut) für gleichmäßige Locken-Definition.',
-   products:'Curl Cream + Mousse + Diffuser. Kein Föhn ohne Diffuser!',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Locken in natürlicher Form','Soft Layers','No blunt lines'],
-   barberTerms:['DevaCut','Curl-by-Curl','Diffuser Drying','Plopping'],
-   proportions:['neutral']},
-
-  // ── SPEZIELLE SITUATIONEN ──
-  {id:'combover-fade', name:'Comb Over Fade', gender:['male','neutral'],
-   face:['oval','rund','eckig'], hairType:[1,2], density:['fein','mittel'],
-   effort:'medium', tags:['kaschiert-haaransatz','businesss','modern','lichtung'],
-   description:'Kaschiert lichteres Haar oder zurückweichenden Ansatz elegant.',
-   technique:'Seiten kurz (Fade), Oben zur Seite gekämmt über die lichtere Stelle.',
-   products:'Mattcreme für natürlichen Halt ohne Glanz.',
-   interval:'alle 2–3 Wochen',
-   barberAngles:['Seitenscheitel','Fade an Seiten','Längeres Oberteil'],
-   barberTerms:['Comb Over','Side Part Fade','Soft Hold','Natural Finish'],
-   proportions:['zurückweichend','hohe_stirn']},
-
-  {id:'layers-fine', name:'Soft Layers (feines Haar)', gender:['female','neutral'],
-   face:['oval','rund','herz','eckig'], hairType:[1,2], density:['fein'],
-   effort:'medium', tags:['fein','volumen','lang','kaschiert-dünnheit'],
-   description:'Weiche Layers geben feinem Haar Volumen und Bewegung.',
-   technique:'Feathered Layers, keine zu schweren Bluntcuts. Oben mehr Layers.',
-   products:'Volumenshampoo + Volumenspray + leichter Blow-dry.',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Weiche Layers','Keine stumpfen Enden','Face Framing'],
-   barberTerms:['Feathered Layers','Soft Layers','Point Cut','Volume Blow-dry'],
-   proportions:['neutral']},
-
-  {id:'blunt-bob', name:'Blunt Bob', gender:['female','neutral'],
-   face:['oval','herz','diamant'], hairType:[1,2], density:['fein','mittel'],
-   effort:'medium', tags:['kurz','sharp','modern','volumen-fein'],
-   description:'Stumpf geschnittener Bob – lässt feines Haar dichter wirken.',
-   technique:'Exakt gerade geschnitten ohne Graduation. Chin bis jaw length.',
-   products:'Glätteisen für scharfe Linie, oder Föhn mit Paddlebürste.',
-   interval:'alle 6–8 Wochen',
-   barberAngles:['Gerade Linie','Keinerlei Graduation','Eventuell Fringe'],
-   barberTerms:['Blunt Bob','One-Length Cut','No Graduation','Precision Cut'],
-   proportions:['kurzer_hals']},
-
-  {id:'grown-out-undercut', name:'Grown-Out Undercut', gender:['male','neutral'],
-   face:['oval','eckig','diamant'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['lang-oben','edgy','rock','individuell'],
-   description:'Langes Oberteil über kurze Seiten fallend – ausdrucksstark.',
-   technique:'Seiten kurz bis Haut, Oben lang (10–20 cm) über die Seiten fallend.',
-   products:'Pomade oder Haargummi für Bun-Option.',
-   interval:'alle 4–6 Wochen',
-   barberAngles:['Sehr kurze Seiten','Langes Oberteil','Harter Übergang'],
-   barberTerms:['Undercut','Disconnect','Skin Fade Sides','Long Top'],
-   proportions:['neutral']},
-
-  {id:'soft-waves', name:'Soft Waves (Medium)', gender:['female','neutral'],
-   face:['oval','eckig','quadratisch'], hairType:[1,2], density:['mittel','dick'],
-   effort:'medium', tags:['mittel-lang','romantisch','wellig','allrounder'],
-   description:'Schulterlange Wellen – zeitlos weiblich und vielseitig.',
-   technique:'Soft Layers für Bewegung. Wellen mit Lockenstab (32mm) oder Wickler.',
-   products:'Heat protector + Haarspray leicht für Halt.',
-   interval:'alle 8–10 Wochen',
-   barberAngles:['Schulter bis Brust-Länge','Soft Layers','Leichte Graduation'],
-   barberTerms:['Soft Layers','Beach Waves','Face Framing','Point Cut Ends'],
-   proportions:['breite_kiefer']},
-
-  {id:'buzz-fade-design', name:'Buzz mit Design', gender:['male','neutral'],
-   face:['oval','eckig','rund'], hairType:[1,2,3,4], density:['fein','mittel','dick'],
-   effort:'low', tags:['kurz','kreativ','individuell','design'],
-   description:'Kurzer Buzz mit einrasiertem Design oder Muster – individuell.',
-   technique:'Clipper Grade 1–2, Design mit Trimmer freihand einrasiert.',
-   products:'Kopfhautöl für Pflege.',
-   interval:'alle 2–3 Wochen',
-   barberAngles:['Gleichmäßige Länge','Design nach Wunsch','Saubere Kontur'],
-   barberTerms:['Clipper Art','Hair Design','Line Up','Fade'],
-   proportions:['neutral']},
-
-  {id:'balayage-layers', name:'Balayage + Layers', gender:['female','neutral'],
-   face:['oval','herz','diamant','eckig'], hairType:[1,2], density:['mittel','dick'],
-   effort:'high', tags:['lang','farbe','aufwändig','natürlich-sunkissed'],
-   description:'Lange Layers mit Balayage-Färbung – natürlicher Sunkissed-Look.',
-   technique:'Face Framing Layers, Balayage von Mitte zur Spitze. Kein komplettes Färben.',
-   products:'Farbpflege-Shampoo + Haarkur wöchentlich + UV-Schutzspray.',
-   interval:'alle 10–14 Wochen (Farbe: alle 4–6 Monate)',
-   barberAngles:['Layers in Länge','Face Framing','Natürlicher Farbverlauf'],
-   barberTerms:['Balayage','Face Framing Layers','Toning','Glossing'],
-   proportions:['neutral']}
-];
-
-// ── Matching Funktion ──
-function matchStyles(userProfile){
-  var genderMap={male:['male','neutral'], female:['female','neutral'], nonbinary:['male','female','neutral'], neutral:['male','female','neutral']};
-  var allowedGenders=genderMap[userProfile.gender]||['male','female','neutral'];
-
-  // Haartyp-Nummer aus Fragebogen
-  var typeMap={straight:1, wavy:2, curly:3, coily:4};
-  var userType=typeMap[userProfile.texture]||null;
-  var densityMap={thin:'fein', medium:'mittel', thick:'dick'};
-  var userDensity=densityMap[userProfile.density]||null;
-  var effortMap={minimal:'low', moderate:'medium', high:'high'};
-  var userEffort=effortMap[userProfile.time]||null;
-
-  var scored=STYLE_DB.map(function(s){
-    var score=0;
-    // Gender passt
-    if(s.gender.some(function(g){return allowedGenders.includes(g);})) score+=10;
-    else return {style:s, score:-1};
-    // Haartyp
-    if(userType && s.hairType.includes(userType)) score+=8;
-    else if(userType) score-=5;
-    // Dichte
-    if(userDensity && s.density.includes(userDensity)) score+=6;
-    // Aufwand
-    if(userEffort && s.effort===userEffort) score+=5;
-    else if(userEffort==='minimal' && s.effort==='medium') score+=1;
-    return {style:s, score:score};
-  });
-
-  // Sortieren und Top-Kandidaten zurückgeben
-  scored.sort(function(a,b){return b.score-a.score;});
-  return scored.filter(function(x){return x.score>0;}).slice(0,8).map(function(x){return x.style;});
-}
-
-// Style DB als JSON für den Prompt
-function dbForPrompt(candidates){
-  return candidates.map(function(s){
-    return s.id+': '+s.name+' [Gesicht:'+s.face.join(',')+' | Haar:'+s.hairType.join(',')+' | Dichte:'+s.density.join(',')+' | Aufwand:'+s.effort+' | Proportionen:'+s.proportions.join(',')+']';
-  }).join('\n');
-}
+var A={}, MA={problems:new Set()}, PB={}, BC=0;
+var SERVER='https://styleface-server.onrender.com/analyze';
 
 // ── Onboarding ──
-var OB_KEY='sf_ob_done';
-var obCurrent=0;
-// Show onboarding automatically on first visit
-(function(){
-  try{
-    if(!localStorage.getItem(OB_KEY)){
-      document.getElementById('ob').style.display='flex';
-    }
-  }catch(e){}
-})();
-
-function showOnboardingIfNeeded(){
-  try{
-    if(!localStorage.getItem(OB_KEY)){
-      document.getElementById('ob').style.display='flex';
-    }
-  }catch(e){}
+var obIdx=0;
+function obNext(n){
+  obIdx=n;
+  document.getElementById('ob-inner').style.transform='translateX(-'+(n*100)+'%)';
 }
-
-function obNext(){
-  obCurrent++;
-  document.getElementById('ob-slides').style.transform='translateX(-'+obCurrent*100+'%)';
-}
-
-function finishOnboarding(){
-  try{localStorage.setItem(OB_KEY,'1');}catch(e){}
+function obSkip(){
+  try{localStorage.setItem('sf_ob','1');}catch(e){}
   var el=document.getElementById('ob');
-  el.style.opacity='0';
   el.style.transition='opacity .3s';
-  setTimeout(function(){el.style.display='none';el.style.opacity='';},300);
+  el.style.opacity='0';
+  setTimeout(function(){el.style.display='none';},300);
 }
-function saveKey(){
-  var v=document.getElementById('ki').value.trim();
-  if(!v.startsWith('sk-')){document.getElementById('ke').style.display='block';return;}
-  document.getElementById('ke').style.display='none';
-  KEY=v;
-  try{localStorage.setItem('sf_k',v);}catch(e){}
-  document.getElementById('ks').style.display='none';
-  showOnboardingIfNeeded();
-}
-function clearKey(){
-  try{localStorage.removeItem('sf_k');}catch(e){}
-  KEY=''; document.getElementById('ki').value='';
-  document.getElementById('ks').style.display='flex';
-}
-(function(){
-  try{var s=localStorage.getItem('sf_k');if(s){KEY=s;document.getElementById('ks').style.display='none';}}catch(e){}
-})();
+// Check if already seen
+try{if(localStorage.getItem('sf_ob')){document.getElementById('ob').style.display='none';}}catch(e){}
 
 // ── Sections ──
 function tog(id){
-  var ids={g:'bdg',p:'bdp',f:'bdf',h:'bdh',l:'bdl',b:'bdb'};
-  var cvs={g:'cg',p:'cp',f:'cf',h:'ch',l:'cl',b:'cb'};
-  var bd=document.getElementById(ids[id]), cv=document.getElementById(cvs[id]);
-  var o=bd.classList.toggle('op'); cv.classList.toggle('op',o);
+  var b=document.getElementById('bd-'+id), c=document.getElementById('cv-'+id);
+  var o=b.classList.toggle('op'); c.classList.toggle('op',o);
 }
 
 // ── Picks ──
 function pick(btn,key,val){
-  btn.closest('.og').querySelectorAll('.ob:not(.multi)').forEach(function(b){b.classList.remove('sel');});
+  btn.closest('.og').querySelectorAll('.ob2:not(.multi)').forEach(function(b){b.classList.remove('sel');});
   btn.classList.toggle('sel');
   if(btn.classList.contains('sel')) A[key]=val; else delete A[key];
-  updB(); calcAcc();
+  updBadges(); calcAcc();
 }
 function tmulti(btn,key,val){
   btn.classList.toggle('sel');
@@ -893,16 +444,14 @@ function addPic(ev,slot){
   r.onload=function(e){
     var img=new Image();
     img.onload=function(){
-      var c=document.createElement('canvas'), MAX=1400;
-      var w=img.width, h=img.height;
+      var c=document.createElement('canvas'),MAX=1400,w=img.width,h=img.height;
       if(w>MAX||h>MAX){if(w>h){h=Math.round(h*MAX/w);w=MAX;}else{w=Math.round(w*MAX/h);h=MAX;}}
-      c.width=w; c.height=h;
-      c.getContext('2d').drawImage(img,0,0,w,h);
+      c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
       var d=c.toDataURL('image/jpeg',0.82);
       PB[slot]=d.split(',')[1];
       document.getElementById('pi-'+slot).src=d;
       document.getElementById('sl-'+slot).classList.add('ok');
-      updB(); calcAcc();
+      updBadges();calcAcc();
     };
     img.src=e.target.result;
   };
@@ -912,399 +461,247 @@ function rmPic(e,slot){
   e.stopPropagation(); delete PB[slot];
   document.getElementById('pi-'+slot).src='';
   document.getElementById('sl-'+slot).classList.remove('ok');
-  updB(); calcAcc();
+  updBadges();calcAcc();
 }
 
 // ── Badges ──
-function updB(){
-  var pc=Object.keys(PB).length, pb=document.getElementById('bp');
-  if(pc>0){pb.textContent=pc+' Foto'+(pc>1?'s':'')+' ✓';pb.className='badge bd2';}
-  else{pb.textContent='Optional';pb.className='badge bo';}
-  var gb=document.getElementById('bg');
-  if(A.gender){gb.textContent='✓';gb.className='badge bd2';}
-  else{gb.textContent='Pflicht';gb.className='badge br';}
-  var fk=['faceShape','forehead','jaw','hairline'],fc=fk.filter(function(k){return A[k];}).length,fb=document.getElementById('bf');
-  if(fc>0){fb.textContent=fc+'/4 ✓';fb.className='badge bd2';}
-  var hk=['texture','density','length','scalp','hairColor'],hc=hk.filter(function(k){return A[k];}).length,hb=document.getElementById('bh');
-  if(hc>0){hb.textContent=hc+'/5 ✓';hb.className='badge bd2';}
-  var lk=['style','time','age'],lc=lk.filter(function(k){return A[k];}).length,lb=document.getElementById('bl');
-  if(lc>0){lb.textContent=lc+'/3 ✓';lb.className='badge bd2';}
-  if(A.wantBeard||A.beardGrowth){document.getElementById('bb2').textContent='✓';document.getElementById('bb2').className='badge bd2';}
+function updBadges(){
+  var pc=Object.keys(PB).length, pb=document.getElementById('bdg-photos');
+  if(pc>0){pb.textContent=pc+' Foto'+(pc>1?'s':'')+' ✓';pb.className='bdg bdg-g';}
+  else{pb.textContent='Optional';pb.className='bdg bdg-o';}
+  var gb=document.getElementById('bdg-gen');
+  if(A.gender){gb.textContent='✓';gb.className='bdg bdg-g';}
+  else{gb.textContent='Pflicht';gb.className='bdg bdg-r';}
+  var fc=['faceShape','forehead','jaw','hairline'].filter(function(k){return A[k];}).length;
+  if(fc>0){var fb=document.getElementById('bdg-face');fb.textContent=fc+'/4 ✓';fb.className='bdg bdg-g';}
+  var hc=['texture','density','length','scalp','hairColor'].filter(function(k){return A[k];}).length;
+  if(hc>0){var hb=document.getElementById('bdg-hair');hb.textContent=hc+'/5 ✓';hb.className='bdg bdg-g';}
+  var lc=['style','time','age'].filter(function(k){return A[k];}).length;
+  if(lc>0){var lb=document.getElementById('bdg-life');lb.textContent=lc+'/3 ✓';lb.className='bdg bdg-g';}
+  if(A.wantBeard||A.beardGrowth){document.getElementById('bdg-beard').textContent='✓';document.getElementById('bdg-beard').className='bdg bdg-g';}
 }
 
 // ── Accuracy ──
 function calcAcc(){
   var s=0, pc=Object.keys(PB).length;
-  if(A.gender) s+=10;
-  if(pc>=1) s+=14; if(pc>=2) s+=8; if(pc>=3) s+=5; if(pc>=4) s+=3;
+  if(A.gender)s+=10;
+  if(pc>=1)s+=14;if(pc>=2)s+=8;if(pc>=3)s+=5;if(pc>=4)s+=3;
   ['faceShape','forehead','jaw','hairline'].forEach(function(k){if(A[k])s+=3.5;});
   ['texture','density','length','scalp','hairColor'].forEach(function(k){if(A[k])s+=3;});
   ['style','time','age'].forEach(function(k){if(A[k])s+=4;});
-  if(MA.problems.size>0) s+=3;
-  if(A.wantBeard) s+=2;
-  var iv=document.getElementById('insp');
-  if(iv&&iv.value.trim().length>10) s+=5;
+  if(MA.problems.size>0)s+=3; if(A.wantBeard)s+=2;
+  var iv=document.getElementById('insp'); if(iv&&iv.value.trim().length>10)s+=5;
   s=Math.min(Math.round(s),100);
   document.getElementById('ap').textContent=s+'%';
   document.getElementById('af').style.width=s+'%';
-  var hints=[[0,20,'Füge Geschlecht oder ein Foto hinzu.'],[20,40,'Gut – Haartyp verbessert die Machbarkeit.'],[40,60,'Solide Basis für präzise Empfehlungen.'],[60,80,'Sehr gutes Profil!'],[80,101,'Top – höchste Analysegenauigkeit.']];
+  var hints=[[0,20,'Füge Geschlecht oder Foto hinzu.'],[20,40,'Gut – mehr Details helfen.'],[40,60,'Solide Basis.'],[60,80,'Sehr gutes Profil!'],[80,101,'Höchste Genauigkeit!']];
   for(var i=0;i<hints.length;i++){if(s>=hints[i][0]&&s<hints[i][1]){document.getElementById('ah').textContent=hints[i][2];break;}}
-  document.getElementById('gh').textContent=s===0?'Gib mindestens Geschlecht an oder lade ein Foto hoch.':'Bereit! Genauigkeit: '+s+'%';
+  document.getElementById('go-hint').textContent=s===0?'Gib mindestens Geschlecht an oder lade ein Foto hoch.':'Bereit! Genauigkeit: '+s+'%';
 }
 
-var LM=['Erkenne Gesichtsform...','Prüfe Machbarkeit...','Erstelle Friseur-Briefe...','Berechne Styles...','Fast fertig...'];
-
-// ── Go ──
-function go(){
+// ── Analysis ──
+var LM=['Erkenne Gesichtsform...','Prüfe Machbarkeit...','Erstelle Friseur-Briefe...','Fast fertig...'];
+function goAnalyze(){
   if(!A.gender&&Object.keys(PB).length===0&&!A.faceShape){
-    var e=document.getElementById('main-err');e.textContent='Bitte Geschlecht angeben oder ein Foto hochladen.';e.style.display='block';return;
+    var e=document.getElementById('merr');e.textContent='Bitte Geschlecht angeben oder Foto hochladen.';e.style.display='block';return;
   }
-  document.getElementById('main-err').style.display='none';
-  document.querySelectorAll('.sec,.aw,.cta').forEach(function(el){el.style.display='none';});
+  document.getElementById('merr').style.display='none';
+  document.querySelectorAll('.card,.acc,.go-btn,.go-hint,#hist-wrap').forEach(function(el){el.style.display='none';});
   document.getElementById('loading').style.display='block';
-  var idx=0;
-  var iv=setInterval(function(){idx=(idx+1)%LM.length;document.getElementById('lt').textContent=LM[idx];},2100);
-  analyze().then(function(){clearInterval(iv);}).catch(function(err){
+  var idx=0, iv=setInterval(function(){idx=(idx+1)%LM.length;document.getElementById('lt').textContent=LM[idx];},2000);
+  runAnalysis().then(function(){clearInterval(iv);}).catch(function(err){
     clearInterval(iv);
     document.getElementById('loading').style.display='none';
-    document.querySelectorAll('.sec,.aw,.cta').forEach(function(el){el.style.display='';});
-    var e=document.getElementById('main-err');
-    e.textContent='Fehler: '+err.message;e.style.display='block';
+    document.querySelectorAll('.card,.acc,.go-btn,.go-hint').forEach(function(el){el.style.display='';});
+    document.getElementById('hist-wrap').style.display=loadHist().length?'block':'none';
+    var e=document.getElementById('merr');e.textContent='Fehler: '+err.message;e.style.display='block';
   });
 }
 
-async function analyze(){
+async function runAnalysis(){
   var gMap={male:'Mann',female:'Frau',nonbinary:'Non-binary Person',neutral:'Person'};
-  var gender=gMap[A.gender]||'Person';
-  var pc=Object.keys(PB).length;
+  var gender=gMap[A.gender]||'Person', pc=Object.keys(PB).length;
   var wantBeard=A.wantBeard!=='no'&&A.gender!=='female';
+  var fMap={oval:'Oval',round:'Rund',square:'Quadratisch',heart:'Herzförmig',diamond:'Diamantförmig',oblong:'Länglich',triangle:'Dreieckig'};
   var profile=[];
-  var fMap={oval:'Oval',round:'Rund',square:'Quadratisch',heart:'Herzförmig',diamond:'Diamantförmig',oblong:'Länglich',triangle:'Dreieckig'};
-  if(A.faceShape&&A.faceShape!=='unknown') profile.push('Gesichtsform: '+(fMap[A.faceShape]||A.faceShape));
-  if(A.forehead) profile.push('Stirn: '+A.forehead);
-  if(A.jaw) profile.push('Kiefer: '+A.jaw);
-  if(A.hairline) profile.push('Haaransatz: '+A.hairline);
-  if(A.texture) profile.push('Haarstruktur: '+A.texture);
-  if(A.density) profile.push('Haardichte: '+A.density);
-  if(A.length) profile.push('Länge: '+A.length);
-  if(A.scalp) profile.push('Kopfhaut: '+A.scalp);
-  if(A.hairColor) profile.push('Haarfarbe: '+A.hairColor);
-  if(MA.problems.size>0) profile.push('Haarprobleme: '+[...MA.problems].join(', '));
-  if(A.style) profile.push('Stil: '+A.style);
-  if(A.time) profile.push('Pflegeaufwand: '+A.time);
-  if(A.age) profile.push('Altersgruppe: '+A.age);
-  if(A.wantBeard) profile.push('Bart: '+A.wantBeard);
-  if(A.beardGrowth) profile.push('Bartwuchs: '+A.beardGrowth);
+  if(A.faceShape&&A.faceShape!=='unknown')profile.push('Gesichtsform: '+(fMap[A.faceShape]||A.faceShape));
+  if(A.forehead)profile.push('Stirn: '+A.forehead);
+  if(A.jaw)profile.push('Kiefer: '+A.jaw);
+  if(A.hairline)profile.push('Haaransatz: '+A.hairline);
+  if(A.texture)profile.push('Haarstruktur: '+A.texture);
+  if(A.density)profile.push('Haardichte: '+A.density);
+  if(A.length)profile.push('Länge: '+A.length);
+  if(A.scalp)profile.push('Kopfhaut: '+A.scalp);
+  if(A.hairColor)profile.push('Haarfarbe: '+A.hairColor);
+  if(MA.problems.size>0)profile.push('Probleme: '+[...MA.problems].join(', '));
+  if(A.style)profile.push('Stil: '+A.style);
+  if(A.time)profile.push('Pflegeaufwand: '+A.time);
+  if(A.age)profile.push('Alter: '+A.age);
+  if(A.wantBeard)profile.push('Bart: '+A.wantBeard);
+  if(A.beardGrowth)profile.push('Bartwuchs: '+A.beardGrowth);
   var insp=(document.getElementById('insp').value||'').trim();
-  if(insp) profile.push('Wünsche: '+insp);
+  if(insp)profile.push('Wünsche: '+insp);
 
-  var hasFaceShapeInput = A.faceShape && A.faceShape !== 'unknown';
-  var hasPhotos = pc > 0;
+  var hasFoto=pc>0, hasForm=A.faceShape&&A.faceShape!=='unknown';
+  var bj=wantBeard?'[{"name":"...","tag":"Beste Wahl","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."},{"name":"...","tag":"Empfohlen","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."}]':'[]';
 
-  // Match styles from DB
-  var candidates = matchStyles({
-    gender: A.gender, texture: A.texture, density: A.density, time: A.time
-  });
-  var dbSection = candidates.length > 0 ?
-    '\n\nSTYLE-DATENBANK – wähle nur aus diesen vorgetaggten Styles:\n'+dbForPrompt(candidates)+
-    '\n\nWichtig: Wähle die 3 besten aus der obigen Liste. Nutze exakt den Style-Namen aus der Datenbank.' : '';
-
-  var beardJson=wantBeard?'[{"name":"...","tag":"Beste Wahl","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["...","..."],"barberAngles":["...","..."],"frisoerBrief":"..."},{"name":"...","tag":"Empfohlen","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."}]':'[]';
-
-  var fMap={oval:'Oval',round:'Rund',square:'Quadratisch',heart:'Herzförmig',diamond:'Diamantförmig',oblong:'Länglich',triangle:'Dreieckig'};
-
-  var prompt='Du bist ein erfahrener Friseurmeister und Gesichtsformexperte.\n\n'+
-'AUFGABE: Erstelle präzise, friseur-taugliche Empfehlungen für eine '+gender+'.\n\n'+
-'GESICHTSFORM-ANALYSE:\n'+
-(hasPhotos ? '• Du erhältst '+pc+' Foto(s). Analysiere die Gesichtsform SEHR GENAU: Stirnbreite, Jochbeinbreite, Kieferbreite, Gesichtslänge.\n' : '')+
-(hasPhotos && hasFaceShapeInput ? '• Person hat "'+( fMap[A.faceShape]||A.faceShape)+'" angegeben. Vergleiche mit Foto-Analyse.\n' : '')+
-(hasPhotos ? '• Konfidenz: hoch/mittel/niedrig je nach Fotoqualität.\n' : '')+
-(!hasPhotos && hasFaceShapeInput ? '• Keine Fotos – nutze Angabe "'+( fMap[A.faceShape]||A.faceShape)+'".\n' : '')+
-'\nPROFIL:\n'+(profile.length>0?profile.map(function(p){return '• '+p;}).join('\n'):'(keine weiteren Angaben)')+
-dbSection+
-'\n\nKRITISCH: Nur Styles die mit dem Haartyp physikalisch umsetzbar sind.\n'+
-'\nAntworte NUR mit JSON:\n'+
-'{"faceShape":"...","faceShapeConfidence":"hoch|mittel|niedrig|keine_fotos","faceShapeSource":"foto|angabe|beides",'+
-'"faceShapeComparison":"'+(hasPhotos && hasFaceShapeInput ? 'Vergleich 1 Satz' : 'null')+'",'+
-'"photoQualityNote":"'+(hasPhotos ? 'Fotoqualität falls relevant sonst null' : 'null')+'",'+
-'"faceShapeDescription":"Proportionen und warum Styles passen, 2-3 Sätze",'+
-'"hairStyles":['+
-'{"name":"Style-Name aus DB","tag":"Beste Wahl","description":"Warum Gesichtsform+Haartyp passen, 2-3 Sätze","feasibility":"yes|partial|no","feasibilityNote":"1 Satz","technique":"Fachbegriffe+Längen cm","products":"Produkttypen","maintenanceInterval":"Intervall","imageSearchQuery":"english 5 words","barberTerms":["Fachbegriff1","Fachbegriff2","Fachbegriff3"],"barberAngles":["Ansicht1","Ansicht2"],"frisoerBrief":"3-4 Sätze Fachsprache"},'+
-'{"name":"...","tag":"Empfohlen","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."},'+
-'{"name":"...","tag":"Alternative","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."}'+
-'],"beardStyles":'+beardJson+',"avoid":"Was vermeiden und warum"}';
+  var prompt='Du bist Friseurmeister und Gesichtsformexperte. Empfehlungen für '+gender+'.\n\nGESICHTSFORM-ANALYSE:\n'+(hasFoto?pc+' Foto(s) vorhanden. Analysiere Gesichtsform sehr genau aus Proportionen.\n':'')+(hasFoto&&hasForm?'Person gab "'+fMap[A.faceShape]+'" an – vergleiche mit Foto.\n':'')+(hasFoto?'Konfidenz: hoch/mittel/niedrig.\n':'')+((!hasFoto&&hasForm)?'Keine Fotos – nutze Angabe "'+fMap[A.faceShape]+'".\n':'')+'\nPROFIL:\n'+(profile.length?profile.map(function(p){return '• '+p;}).join('\n'):'(keine Angaben)')+'\n\nKRITISCH: Nur physikalisch umsetzbare Styles. Ehrlicher Machbarkeits-Check.\n\nJSON (kein Markdown):\n{"faceShape":"...","faceShapeConfidence":"hoch|mittel|niedrig|keine_fotos","faceShapeSource":"foto|angabe|beides","faceShapeComparison":'+(hasFoto&&hasForm?'"Vergleich 1 Satz"':'null')+',"photoQualityNote":'+(hasFoto?'"Fotoqualität falls relevant sonst null"':'null')+',"faceShapeDescription":"Proportionen + warum Styles passen, 2-3 Sätze","hairStyles":[{"name":"...","tag":"Beste Wahl","description":"2-3 Sätze","feasibility":"yes|partial|no","feasibilityNote":"1 Satz","technique":"Fachbegriffe+Längen cm","products":"Produkttypen","maintenanceInterval":"...","imageSearchQuery":"english 5 words","barberTerms":["...","...","..."],"barberAngles":["Vorne: ...","Seite: ...","Nacken: ..."],"frisoerBrief":"3-4 Sätze Fachsprache"},{"name":"...","tag":"Empfohlen","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."},{"name":"...","tag":"Alternative","description":"...","feasibility":"yes","feasibilityNote":"...","technique":"...","products":"...","maintenanceInterval":"...","imageSearchQuery":"...","barberTerms":["..."],"barberAngles":["..."],"frisoerBrief":"..."}],"beardStyles":'+bj+',"avoid":"Was vermeiden und warum"}';
 
   var content=[];
-  ['front','left','right','top','hairline'].forEach(function(s){if(PB[s]) content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:PB[s]}});});
+  ['front','left','right','top','hairline'].forEach(function(s){if(PB[s])content.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:PB[s]}});});
   content.push({type:"text",text:prompt});
 
-  var res=await fetch("https://styleface-server.onrender.com/analyze",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:4000,messages:[{role:"user",content:content}]})
-  });
+  var res=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:4000,messages:[{role:"user",content:content}]})});
   var data=await res.json();
-  if(data.error) throw new Error(data.error.message);
+  if(data.error)throw new Error(data.error.message);
   var raw=data.content.map(function(i){return i.text||'';}).join('');
   var js=raw.replace(/```json|```/g,'').trim();
-  var st=js.indexOf('{'), en=js.lastIndexOf('}');
-  if(st!==-1&&en!==-1) js=js.slice(st,en+1);
+  var st=js.indexOf('{'),en=js.lastIndexOf('}');
+  if(st!==-1&&en!==-1)js=js.slice(st,en+1);
   var result;
-  try{result=JSON.parse(js);}
-  catch(e){
-    var fx=js, br=0, bk=0;
+  try{result=JSON.parse(js);}catch(e){
+    var fx=js,br=0,bk=0;
     for(var i=0;i<fx.length;i++){if(fx[i]==='{')br++;else if(fx[i]==='}')br--;if(fx[i]==='[')bk++;else if(fx[i]===']')bk--;}
-    if((fx.match(/"/g)||[]).length%2!==0) fx+='"';
-    while(bk>0){fx+=']';bk--;} while(br>0){fx+='}';br--;}
+    if((fx.match(/"/g)||[]).length%2!==0)fx+='"';
+    while(bk>0){fx+=']';bk--;}while(br>0){fx+='}';br--;}
     result=JSON.parse(fx);
   }
   document.getElementById('loading').style.display='none';
   renderResults(result);
 }
 
-var BC=0;
-
-function feasLabel(f){
-  if(f==='yes') return {cls:'fy',text:'✓ Mit deinem Haartyp gut umsetzbar'};
-  if(f==='partial') return {cls:'fp2',text:'⚠ Eingeschränkt umsetzbar'};
-  return {cls:'fn',text:'✗ Schwer umsetzbar mit deinem Haartyp'};
+// ── Render ──
+function feasL(f){
+  if(f==='yes')return{cls:'fy',t:'✓ Mit deinem Haartyp umsetzbar'};
+  if(f==='partial')return{cls:'fp',t:'⚠ Eingeschränkt umsetzbar'};
+  return{cls:'fn',t:'✗ Schwer umsetzbar'};
 }
 
 function cardHTML(s){
-  var fl=feasLabel(s.feasibility||'yes');
-  var tc=s.tag==='Beste Wahl'?'tb':s.tag==='Empfohlen'?'tg':'ta';
-  var bid='b'+BC, gid='g'+BC, bvid='bv'+BC; BC++;
+  var fl=feasL(s.feasibility||'yes');
+  var tc=s.tag==='Beste Wahl'?'st-b':s.tag==='Empfohlen'?'st-g':'st-a';
+  var bid='b'+BC, gid='g'+BC, vid='v'+BC; BC++;
   var gq=encodeURIComponent(s.imageSearchQuery||(s.name+' hairstyle'));
-
-  // Barber-View: Fachbegriffe + Winkel aus DB oder KI-Antwort
-  var dbStyle=STYLE_DB.find(function(d){return d.name===s.name;})||null;
-  var barberTerms=s.barberTerms||(dbStyle?dbStyle.barberTerms:null);
-  var barberAngles=s.barberAngles||(dbStyle?dbStyle.barberAngles:null);
-  var barberViewHTML='';
-  if(barberTerms||barberAngles||s.frisoerBrief){
-    barberViewHTML=
-      '<button class="bv-toggle" onclick="togBrief(\''+bvid+'\')">'+
-        '<span>💈 Barber-View – Fachbegriffe & Ansichten</span><span>▼</span>'+
-      '</button>'+
-      '<div class="bb" id="'+bvid+'">'+
-        (barberTerms&&barberTerms.length?
-          '<div class="bv-section">'+
-            '<div class="bv-label">Fachbegriffe für den Friseur</div>'+
-            '<div class="bv-terms">'+
-              barberTerms.map(function(t){return '<span class="bv-term">'+t+'</span>';}).join('')+
-            '</div>'+
-          '</div>' : '')+
-        (barberAngles&&barberAngles.length?
-          '<div class="bv-section">'+
-            '<div class="bv-label">Wichtige Ansichten & Details</div>'+
-            barberAngles.map(function(a,i){
-              var icons=['🔲 Vorne:','◀ Seite:','▽ Nacken:','⬆ Oben:'];
-              return '<div class="bv-angle"><span class="bv-angle-lbl">'+(icons[i]||'•')+'</span><span>'+a+'</span></div>';
-            }).join('')+
-          '</div>' : '')+
-        (s.frisoerBrief?
-          '<div class="bv-section">'+
-            '<div class="bv-label">Vollständiger Friseur-Brief'+
-              '<button class="bc" onclick="cpBrief(\''+bvid+'_brief\')">Kopieren</button>'+
-            '</div>'+
-            '<div id="'+bvid+'_brief" class="bv-brief">'+s.frisoerBrief+'</div>'+
-          '</div>' : '')+
-      '</div>';
+  var bvHTML='';
+  if(s.barberTerms||s.barberAngles||s.frisoerBrief){
+    bvHTML='<button class="togbtn" onclick="togBox(\''+vid+'\')"><span>💈 Barber-View – Fachbegriffe & Ansichten</span><span>▼</span></button>'+
+    '<div class="togbox" id="'+vid+'">'+
+    (s.barberTerms&&s.barberTerms.length?'<div style="margin-bottom:.5rem"><div style="font-size:.72rem;font-weight:500;color:#7A6E65;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.35rem">Fachbegriffe</div><div class="bv-terms">'+s.barberTerms.map(function(t){return '<span class="bv-term">'+t+'</span>';}).join('')+'</div></div>':'')+
+    (s.barberAngles&&s.barberAngles.length?'<div style="margin-bottom:.5rem"><div style="font-size:.72rem;font-weight:500;color:#7A6E65;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.35rem">Wichtige Ansichten</div>'+s.barberAngles.map(function(a){return '<div class="bv-angle"><span class="bv-lbl">•</span><span>'+a+'</span></div>';}).join('')+'</div>':'')+
+    (s.frisoerBrief?'<div><div style="font-size:.72rem;font-weight:500;color:#7A6E65;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.35rem;display:flex;justify-content:space-between;align-items:center">Friseur-Brief <button class="cpbtn" onclick="cpBox(\''+bid+'\')">Kopieren</button></div><div id="'+bid+'" style="font-size:.8rem;line-height:1.65">'+s.frisoerBrief+'</div></div>':'')+
+    '</div>';
   }
-
   return '<div class="sc">'+
-    '<div class="sch"><div class="sn">'+s.name+'</div><span class="tag '+tc+'">'+s.tag+'</span></div>'+
-    '<div class="feas '+fl.cls+'"><span class="fd"></span>'+fl.text+(s.feasibilityNote?' – '+s.feasibilityNote:'')+'</div>'+
-    '<div class="scb">'+
-    '<p class="sd">'+s.description+'</p>'+
+    '<div class="sc-top"><div class="sc-name">'+s.name+'</div><span class="stag '+tc+'">'+s.tag+'</span></div>'+
+    '<div class="feas '+fl.cls+'"><span class="cdot"></span>'+fl.t+(s.feasibilityNote?' – '+s.feasibilityNote:'')+'</div>'+
+    '<div class="sc-body">'+
+    '<p class="sc-desc">'+s.description+'</p>'+
     (s.technique?'<div class="ir"><span class="irl">Schnitttechnik</span><span class="irv">'+s.technique+'</span></div>':'')+
-    (s.products?'<div class="ir"><span class="irl">Styling-Produkte</span><span class="irv">'+s.products+'</span></div>':'')+
+    (s.products?'<div class="ir"><span class="irl">Produkte</span><span class="irv">'+s.products+'</span></div>':'')+
     (s.maintenanceInterval?'<div class="ir"><span class="irl">Friseurbesuch</span><span class="irv">'+s.maintenanceInterval+'</span></div>':'')+
-    '<div class="rw"><button class="rit" onclick="loadImgs(\''+gid+'\',\''+gq+'\',this)"><span>🖼️ Beispielbilder anzeigen</span><span>▼</span></button><div class="rib" id="'+gid+'"></div></div>'+
-    barberViewHTML+
+    '<button class="togbtn" onclick="loadImgs(\''+gid+'\',\''+gq+'\',this)"><span>🖼 Beispielbilder anzeigen</span><span>▼</span></button>'+
+    '<div class="togbox" id="'+gid+'"></div>'+
+    bvHTML+
     '</div></div>';
 }
 
-function togBrief(id){document.getElementById(id).classList.toggle('op');}
-function cpBrief(id){
-  var el=document.getElementById(id);
-  var txt=el.innerText.replace('Kopieren','').trim();
-  navigator.clipboard.writeText(txt).then(function(){
-    var b=el.querySelector('.bc');b.textContent='Kopiert!';setTimeout(function(){b.textContent='Kopieren';},2000);
-  });
+function togBox(id){document.getElementById(id).classList.toggle('op');}
+function cpBox(id){
+  var el=document.getElementById(id),txt=el.innerText||el.textContent;
+  navigator.clipboard.writeText(txt.trim()).then(function(){showToast('Kopiert!');});
 }
 
 async function loadImgs(gid,query,btn){
   var box=document.getElementById(gid);
-  if(box.classList.contains('op')){
-    box.classList.remove('op');btn.querySelector('span').textContent='🖼️ Beispielbilder anzeigen';return;
-  }
-  if(box.dataset.loaded){box.classList.add('op');btn.querySelector('span').textContent='🖼️ Beispielbilder ausblenden';return;}
+  if(box.classList.contains('op')){box.classList.remove('op');btn.querySelector('span').textContent='🖼 Beispielbilder anzeigen';return;}
+  if(box.dataset.loaded){box.classList.add('op');btn.querySelector('span').textContent='🖼 Ausblenden';return;}
   btn.querySelector('span').textContent='⏳ Lade...';btn.disabled=true;
-  box.innerHTML='<div style="text-align:center;padding:.75rem;font-size:.82rem;color:var(--mu)">Suche Referenzbilder...</div>';
+  box.innerHTML='<div style="text-align:center;padding:.6rem;font-size:.8rem;color:#7A6E65">Suche Bilder...</div>';
   box.classList.add('op');
   try{
-    var sp='Find 3 real hairstyle reference photo URLs for: '+decodeURIComponent(query)+'. Return ONLY a JSON array of 3 image URLs (jpg/png/webp) from hair/beauty sites. No explanation:\n["https://...","https://...","https://..."]';
-    var r=await fetch("https://styleface-server.onrender.com/analyze",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:300,tools:[{type:"web_search_20250305",name:"web_search"}],messages:[{role:"user",content:sp}]})
-    });
+    var sp='Find 3 real hairstyle reference photo URLs for: '+decodeURIComponent(query)+'. Return ONLY JSON array:\n["https://...","https://...","https://..."]';
+    var r=await fetch(SERVER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:300,tools:[{type:"web_search_20250305",name:"web_search"}],messages:[{role:"user",content:sp}]})});
     var d=await r.json();
     var txt=d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
     var urls=[];
-    try{var m=txt.match(/\[[\s\S]*?\]/);if(m) urls=JSON.parse(m[0]).filter(function(u){return typeof u==='string'&&u.startsWith('http');});}catch(e){}
+    try{var m=txt.match(/\[[\s\S]*?\]/);if(m)urls=JSON.parse(m[0]).filter(function(u){return typeof u==='string'&&u.startsWith('http');});}catch(e){}
     if(urls.length>0){
-      box.innerHTML='<div class="rg">'+urls.slice(0,3).map(function(u){return '<div class="rs"><img src="'+u+'" alt="Referenz" onerror="this.parentElement.style.display=\'none\'" loading="lazy"></div>';}).join('')+'</div><p class="rd">Referenzbilder aus dem Web – zeigen den Style, nicht dich.</p>';
-    } else {
-      box.innerHTML='<div class="rf"><p>Keine Bilder gefunden.</p><a href="https://www.google.com/search?q='+query+'&tbm=isch" target="_blank">🔍 Google Bilder öffnen →</a></div>';
+      box.innerHTML='<div class="ref-grid">'+urls.slice(0,3).map(function(u){return '<div class="ref-slot"><img src="'+u+'" alt="" onerror="this.parentElement.style.display=\'none\'" loading="lazy"></div>';}).join('')+'</div><p class="ref-note">Referenzbilder aus dem Web</p>';
+    }else{
+      box.innerHTML='<div class="ref-fb"><a href="https://www.google.com/search?q='+query+'&tbm=isch" target="_blank">🔍 Google Bilder öffnen →</a></div>';
     }
     box.dataset.loaded='1';
   }catch(e){
-    box.innerHTML='<div class="rf"><a href="https://www.google.com/search?q='+query+'&tbm=isch" target="_blank">🔍 Google Bilder öffnen →</a></div>';
+    box.innerHTML='<div class="ref-fb"><a href="https://www.google.com/search?q='+query+'&tbm=isch" target="_blank">🔍 Google Bilder öffnen →</a></div>';
     box.dataset.loaded='1';
   }
-  btn.querySelector('span').textContent='🖼️ Beispielbilder ausblenden';btn.disabled=false;
+  btn.querySelector('span').textContent='🖼 Ausblenden';btn.disabled=false;
 }
 
 function renderResults(data){
-  var pc=Object.keys(PB).length;
-
-  // Confidence display
   var confMap={
-    'hoch':  {cls:'fy',  icon:'✓', label:'Hohe Konfidenz'},
-    'mittel':{cls:'fp2', icon:'⚠', label:'Mittlere Konfidenz'},
-    'niedrig':{cls:'fn', icon:'✗', label:'Niedrige Konfidenz – besser beleuchtes Foto empfohlen'},
-    'keine_fotos':{cls:'fp2', icon:'ℹ', label:'Basiert auf deinen Angaben (kein Foto)'}
+    'hoch':{cls:'fy',t:'Hohe Konfidenz – Gesichtsform klar erkennbar'},
+    'mittel':{cls:'fp',t:'Mittlere Konfidenz – Foto war etwas schräg/dunkel'},
+    'niedrig':{cls:'fn',t:'Niedrige Konfidenz – besseres Foto empfohlen'},
+    'keine_fotos':{cls:'fp',t:'Basiert auf deinen Angaben (kein Foto)'}
   };
+  var srcL={foto:'Aus Foto erkannt',angabe:'Aus deinen Angaben',beides:'Foto + Angabe verglichen'};
   var conf=confMap[data.faceShapeConfidence]||confMap['keine_fotos'];
 
-  // Source label
-  var srcLabel = data.faceShapeSource==='beides' ? 'Foto + Angabe verglichen' :
-                 data.faceShapeSource==='foto' ? 'Aus Foto erkannt' : 'Aus deinen Angaben';
+  document.getElementById('r-face-badge').innerHTML='<div class="face-pill">'+data.faceShape+'</div><div style="font-size:.75rem;color:#D4B08A;margin-top:.3rem">'+(srcL[data.faceShapeSource]||'')+'</div>';
+  document.getElementById('r-face-desc').textContent=data.faceShapeDescription||'';
 
-  // Face shape analysis card HTML
-  var faceCard='<div class="rh">'+
-    '<h2>Deine Empfehlungen</h2>'+
-    '<div id="rfb"><div class="fp">'+data.faceShape+'</div></div>'+
-    '<div style="display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.5rem 0">'+
-      '<span style="font-size:.78rem;background:rgba(255,255,255,.12);padding:.2rem .65rem;border-radius:20px;color:#D4B08A">'+srcLabel+'</span>'+
-    '</div>'+
-    '<p id="rfd" style="font-size:.88rem;color:#BFB5AB;line-height:1.6;max-width:420px;margin:.5rem auto 0">'+( data.faceShapeDescription||'')+'</p>'+
-    '</div>'+
-    // Confidence + comparison row
-    '<div class="feas-detail-card">'+
-      '<div class="feas '+conf.cls+'" style="border-radius:10px 10px 0 0;border-bottom:1px solid rgba(0,0,0,.07)">'+
-        '<span class="fd"></span><strong>Gesichtsform-Konfidenz:</strong>&nbsp;'+conf.label+
-      '</div>'+
-      (data.faceShapeComparison && data.faceShapeComparison!=='null' ?
-        '<div style="padding:.55rem .9rem;font-size:.82rem;color:var(--mu);line-height:1.55;background:var(--sf);border-radius:0 0 10px 10px">'+
-        '🔄 <strong>Vergleich Foto vs. Angabe:</strong> '+data.faceShapeComparison+'</div>' : '')+
-      (data.photoQualityNote && data.photoQualityNote!=='null' ?
-        '<div style="padding:.5rem .9rem;font-size:.8rem;color:var(--mu);line-height:1.5;background:#FFFBF7;border-radius:0 0 10px 10px;border-top:1px solid var(--bd)">'+
-        '📷 '+data.photoQualityNote+'</div>' : '')+
-    '</div>'+
-    '<div id="rab"><div class="ab">✦ '+(pc>0?pc+' Foto'+(pc>1?'s':'')+' + ':'')+Object.keys(A).length+' Angaben</div></div>';
+  var confHTML='<div class="conf-row '+conf.cls+'"><span class="cdot"></span>'+conf.t+'</div>';
+  if(data.faceShapeComparison&&data.faceShapeComparison!=='null')confHTML+='<div class="comp-row">🔄 '+data.faceShapeComparison+'</div>';
+  if(data.photoQualityNote&&data.photoQualityNote!=='null')confHTML+='<div class="comp-row">📷 '+data.photoQualityNote+'</div>';
+  document.getElementById('r-conf').innerHTML=confHTML;
 
-  document.getElementById('rh-wrap').innerHTML=faceCard;
+  if(data.hairStyles&&data.hairStyles.length)document.getElementById('r-hair').innerHTML='<div class="rtitle"><span>✂️</span> Frisur-Empfehlungen</div>'+data.hairStyles.map(cardHTML).join('');
+  if(data.beardStyles&&data.beardStyles.length)document.getElementById('r-beard').innerHTML='<div class="rtitle" style="margin-top:1.5rem"><span>🧔</span> Bart-Empfehlungen</div>'+data.beardStyles.map(cardHTML).join('');
+  if(data.avoid)document.getElementById('r-avoid').innerHTML='<div class="avoid-box"><h4>Lieber vermeiden</h4><p>'+data.avoid+'</p></div>';
 
-  if(data.hairStyles&&data.hairStyles.length){
-    document.getElementById('rhs').innerHTML='<div class="rt"><span>✂️</span> Frisur-Empfehlungen</div>'+data.hairStyles.map(cardHTML).join('');
-  }
-  if(data.beardStyles&&data.beardStyles.length){
-    document.getElementById('rbs').innerHTML='<div class="rt" style="margin-top:2rem"><span>🧔</span> Bart-Empfehlungen</div>'+data.beardStyles.map(cardHTML).join('');
-  }
-  if(data.avoid){
-    document.getElementById('rav').innerHTML='<div class="avb"><h4>Lieber vermeiden</h4><p>'+data.avoid+'</p></div>';
-  }
   document.getElementById('results').style.display='block';
   document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
   saveToHist(data);
 }
 
+// ── Share ──
+function shareIt(){
+  var txt='Meine StyleFace Analyse: '+(document.getElementById('r-face-badge').textContent||'');
+  if(navigator.share){navigator.share({title:'StyleFace',text:txt}).catch(function(){});}
+  else{navigator.clipboard.writeText(txt).then(function(){showToast('In Zwischenablage kopiert!');});}
+}
+
 // ── Toast ──
 function showToast(msg){
-  var t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
   setTimeout(function(){t.classList.remove('show');},2500);
 }
 
-// ── PDF ──
-function downloadPDF(){
-  window.print();
-}
-
-// ── Share ──
-function shareResult(){
-  var url=window.location.href.split('?')[0];
-  var faceShape=document.getElementById('rfb').textContent||'';
-  var desc=document.getElementById('rfd').textContent||'';
-  var text='Meine StyleFace Haaranalyse\n'+faceShape+'\n'+desc+'\n\nErstellt mit StyleFace';
-  if(navigator.share){
-    navigator.share({title:'StyleFace – Meine Frisurempfehlung',text:text}).catch(function(){});
-  } else {
-    navigator.clipboard.writeText(text).then(function(){
-      showToast('In Zwischenablage kopiert!');
-    }).catch(function(){
-      showToast('Kopieren fehlgeschlagen – bitte manuell.');
-    });
-  }
-}
-
 // ── History ──
-var HIST_KEY='sf_history';
-function loadHist(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]');}catch(e){return[];}}
-function saveHist(h){try{localStorage.setItem(HIST_KEY,JSON.stringify(h));}catch(e){}}
+function loadHist(){try{return JSON.parse(localStorage.getItem('sf_hist')||'[]');}catch(e){return[];}}
+function saveHist(h){try{localStorage.setItem('sf_hist',JSON.stringify(h));}catch(e){}}
 function saveToHist(data){
   var h=loadHist();
-  var entry={
-    id:Date.now(),
-    date:new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
-    faceShape:data.faceShape||'',
-    styles:(data.hairStyles||[]).map(function(s){return s.name;}).slice(0,2).join(', '),
-    data:data
-  };
-  h.unshift(entry);
+  h.unshift({id:Date.now(),date:new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),faceShape:data.faceShape||'',styles:(data.hairStyles||[]).map(function(s){return s.name;}).slice(0,2).join(', '),data:data});
   if(h.length>10)h=h.slice(0,10);
   saveHist(h);renderHist();
 }
 function renderHist(){
-  var h=loadHist();
-  var wrap=document.getElementById('hist-wrap');
-  var list=document.getElementById('hist-list');
+  var h=loadHist(), wrap=document.getElementById('hist-wrap'), list=document.getElementById('hist-list');
   if(!wrap)return;
   if(!h.length){wrap.style.display='none';return;}
   wrap.style.display='block';
-  list.innerHTML=h.map(function(e){
-    return '<div class="hist-item">'+
-      '<div onclick="loadFromHist('+e.id+')" style="flex:1;min-width:0;cursor:pointer">'+
-      '<div class="hist-name">'+e.faceShape+(e.styles?' · '+e.styles:'')+'</div>'+
-      '<div class="hist-date">'+e.date+'</div></div>'+
-      '<button class="hist-del no-print" onclick="delHist('+e.id+',event)">✕</button></div>';
-  }).join('');
+  list.innerHTML=h.map(function(e){return '<div class="hist-item"><div onclick="loadFromHist('+e.id+')" style="flex:1"><div class="hist-name">'+e.faceShape+(e.styles?' · '+e.styles:'')+'</div><div class="hist-date">'+e.date+'</div></div><button class="hist-del no-print" onclick="delHist('+e.id+',event)">✕</button></div>';}).join('');
 }
-function delHist(id,e){
-  if(e)e.stopPropagation();
-  var h=loadHist().filter(function(x){return x.id!==id;});
-  saveHist(h);renderHist();
-  showToast('Analyse gelöscht.');
-}
-function clearAllHist(){
-  if(confirm('Alle gespeicherten Analysen löschen?')){saveHist([]);renderHist();showToast('Verlauf gelöscht.');}
-}
+function delHist(id,e){if(e)e.stopPropagation();saveHist(loadHist().filter(function(x){return x.id!==id;}));renderHist();showToast('Gelöscht.');}
+function clearHist(){if(confirm('Alle löschen?')){saveHist([]);renderHist();}}
 function loadFromHist(id){
-  var entry=loadHist().find(function(e){return e.id===id;});
-  if(!entry)return;
-  document.querySelectorAll('.sec,.aw,.cta,#hist-wrap').forEach(function(el){el.style.display='none';});
+  var entry=loadHist().find(function(e){return e.id===id;});if(!entry)return;
+  document.querySelectorAll('.card,.acc,.go-btn,.go-hint,#hist-wrap').forEach(function(el){el.style.display='none';});
   document.getElementById('results').style.display='none';
   renderResults(entry.data);
 }
-
-window.onerror=function(msg,src,line){
-  var e=document.getElementById('main-err');
-  if(e){e.textContent='Fehler: '+msg;e.style.display='block';}
-  return false;
-};
 
 calcAcc();
 renderHist();
